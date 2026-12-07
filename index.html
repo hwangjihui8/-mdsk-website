@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MDSK 메디시크 | Total Medical Solution Partner</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+    --border: #e2e8f0;
+    --navy: #0b2545;
+    --navy-2: #13315c;
+    --teal: #0d9488;
+    --teal-soft: rgba(13, 148, 136, 0.10);
+    --blue-soft: rgba(37, 99, 235, 0.10);
+    --blue-text: #1d4ed8;
+    --amber-soft: rgba(217, 119, 6, 0.12);
+    --amber-text: #b45309;
+    --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --border: #253352;
+      --navy: #0f294a;
+      --navy-2: #173a66;
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --blue-soft: rgba(96, 165, 250, 0.15);
+      --blue-text: #93c5fd;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --amber-text: #fcd34d;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  @media (prefers-color-scheme: dark) {
+    header {
+      background: rgba(11, 17, 32, 0.88);
+    }
+  }
+
+  .nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #0b2545 0%, #0d9488 100%);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .brand-name {
+    font-size: 16px;
+    color: var(--text);
+  }
+  .brand-sub {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  nav a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 7px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav a:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  nav a.nav-cta {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #071930 0%, #0b2545 55%, #0f3d56 100%);
+    color: #ffffff;
+    padding: 48px 0 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.28) 0%, rgba(13, 148, 136, 0) 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #5eead4;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+    max-width: 720px;
+  }
+
+  .hero p {
+    font-size: clamp(14px, 2vw, 17px);
+    color: rgba(241, 245, 249, 0.82);
+    max-width: 600px;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 34px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 20px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.12s, opacity 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: #14b8a6;
+    color: #042f2e;
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .hero-stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .stat-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .stat-val {
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #5eead4;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(241, 245, 249, 0.78);
+  }
+
+  /* Sections */
+  section {
+    padding: 52px 0;
+  }
+
+  .sec-head {
+    margin-bottom: 24px;
+  }
+  .sec-eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .sec-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* Vision + Portfolio Mix */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .pillar-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .card p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .mix-box {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .mix-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mix-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    gap: 2px;
+    margin-bottom: 14px;
+  }
+  .mix-seg-1 { width: 47%; background: #0b2545; }
+  .mix-seg-2 { width: 39%; background: #0d9488; }
+  .mix-seg-3 { width: 9%; background: #38bdf8; }
+  .mix-seg-4 { width: 5%; background: #94a3b8; }
+
+  .mix-legend {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .mix-legend { grid-template-columns: repeat(4, 1fr); }
+  }
+  .mix-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* Products */
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 760px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .prod-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .prod-img-wrap {
+    position: relative;
+    height: 210px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .prod-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .prod-img-wrap.contain img {
+    object-fit: contain;
+    padding: 12px;
+  }
+
+  .badge-row {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #fff;
+    backdrop-filter: blur(6px);
+  }
+  .badge.teal {
+    background: #0d9488;
+    color: #fff;
+  }
+  .badge.amber {
+    background: #d97706;
+    color: #fff;
+  }
+
+  .prod-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .prod-maker {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  .prod-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .prod-sub {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .spec-item {
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .spec-k {
+    font-size: 11px;
+    color: var(--text-subtle);
+  }
+  .spec-v {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .prod-footer {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+  }
+  .btn-outline {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-outline:hover {
+    background: var(--surface-2);
+  }
+  .btn-teal-sm {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* Network & History */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 760px) {
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 720px) {
+    .timeline { grid-template-columns: repeat(4, 1fr); }
+  }
+  .tl-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .tl-year {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .photo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .photo-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-card-body {
+    padding: 16px 18px;
+  }
+  .photo-card-body h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .photo-card-body p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 820px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1.15fr;
+    }
+  }
+
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-subtle);
+  }
+  .info-val {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .form-control:focus {
+    outline: 2px solid var(--teal);
+    border-color: transparent;
+  }
+  textarea.form-control {
+    min-height: 88px;
+    resize: vertical;
+  }
+
+  .toast {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .toast.show { display: block; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-sheet {
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+    max-width: 600px;
+    max-height: 86vh;
+    overflow-y: auto;
+    border-radius: 20px 20px 0 0;
+    padding: 22px 20px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+  @media (min-width: 640px) {
+    .modal-sheet {
+      border-radius: 20px;
+      padding: 24px;
+    }
+  }
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .modal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0 18px;
+  }
+  .modal-list li {
+    background: var(--surface-2);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  .modal-list strong {
+    display: block;
+    font-size: 12px;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    font-size: 12.5px;
+    color: var(--text-subtle);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="#" class="brand">
+      <div class="brand-mark">MD</div>
+      <div class="brand-text">
+        <span class="brand-name">MDSK 메디시크</span>
+        <span class="brand-sub">MEDISEEK</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#company">회사소개</a>
+      <a href="#products">주력제품</a>
+      <a href="#network">연혁·네트워크</a>
+      <a href="#contact" class="nav-cta">도입문의</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">TOTAL MEDICAL SOLUTION PARTNER</div>
+    <h1>더 나은 의료기술과<br>수술 솔루션을 탐색하고 제공합니다</h1>
+    <p>2009년 설립 이래 수술 소모품, 정형외과 임플란트, 바이오 의료기기까지 전국 병·의원의 수술 효율과 환자 안전을 높이는 전문 파트너입니다.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-primary">총판 주력 제품 보기</a>
+      <a href="#contact" class="btn btn-ghost">제품·납품 문의하기</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-val">2009</div>
+        <div class="stat-label">회사 설립 (업력 17년+)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">320억</div>
+        <div class="stat-label">2025년 국내 매출 (+20% 성장)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">2,000+</div>
+        <div class="stat-label">취급 의료기기 품목 수</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">인천·부산</div>
+        <div class="stat-label">본사 · 동남권 지사 물류망</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="company">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">01 · COMPANY &amp; VISION</div>
+      <h2 class="sec-title">Medical + Seek = MEDISEEK</h2>
+      <p class="sec-desc">검증된 기술과 현장 중심의 운영 효율을 기준으로 병원에 최적의 솔루션을 제안합니다.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="pillar-tag">01 · SEEK QUALITY</div>
+        <h3>검증된 품질과 안전성</h3>
+        <p>ISO 5833, 심평원 등재 기준 등 엄격한 품질·인허가 기준을 통과한 신뢰할 수 있는 제품만을 공급합니다.</p>
+      </div>
+      <div class="card">
+        <div class="pillar-tag">02 · SEEK EFFICIENCY</div>
+        <h3>수술 과정의 효율 개선</h3>
+        <p>수술 전·후 체온 유지부터 체액 관리, 빠른 수술 준비와 간편한 폐기까지 의료진의 현장 동선을 줄입니다.</p>
+      </div>
+      <div class="card">
+        <div class="pillar-tag">03 · SEEK VALUE</div>
+        <h3>병원 운영에 맞춘 최적 제안</h3>
+        <p>급여·비급여 선택 운용과 안정적인 재고·물류 체계를 통해 병원의 예산과 운영 환경에 맞춘 가치를 제공합니다.</p>
+      </div>
+    </div>
+
+    <div class="mix-box">
+      <div class="mix-header">
+        <strong>사업 포트폴리오 &amp; 매출 구성 (2025년 기준 321억)</strong>
+        <span style="font-size:12px; color:var(--text-subtle);">총 2,000+ 품목 취급</span>
+      </div>
+      <div class="mix-bar">
+        <div class="mix-seg-1" title="수술 소모품 47%"></div>
+        <div class="mix-seg-2" title="OS 임플란트 39%"></div>
+        <div class="mix-seg-3" title="의료 소모품 9%"></div>
+        <div class="mix-seg-4" title="Bio 5%"></div>
+      </div>
+      <div class="mix-legend">
+        <div class="mix-item">
+          <span class="dot" style="background:#0b2545;"></span>
+          <div><strong>수술 소모품 47%</strong><br><span style="color:var(--text-subtle);">Surgical Film, Skin Stapler 등 1,000+ 품목</span></div>
+        </div>
+        <div class="mix-item">
+          <span class="dot" style="background:#0d9488;"></span>
+          <div><strong>OS 임플란트 39%</strong><br><span style="color:var(--text-subtle);">Knee·Hip·Robotic-Arm·Trauma 290+ 품목</span></div>
+        </div>
+        <div class="mix-item">
+          <span class="dot" style="background:#38bdf8;"></span>
+          <div><strong>의료 소모품 9%</strong><br><span style="color:var(--text-subtle);">Infusion Set, Body Warmer, DVT 등 780+ 품목</span></div>
+        </div>
+        <div class="mix-item">
+          <span class="dot" style="background:#94a3b8;"></span>
+          <div><strong>Bio 5%</strong><br><span style="color:var(--text-subtle);">합성골이식재·골시멘트 등 바이오 솔루션</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products" style="padding-top: 12px;">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">02 · EXCLUSIVE PORTFOLIO</div>
+      <h2 class="sec-title">MDSK 총판 주력 제품</h2>
+      <p class="sec-desc">수술실 감염 예방과 환자 안전을 위한 4대 핵심 라인업입니다.</p>
+    </div>
+
+    <div class="filter-row">
+      <button class="chip active" data-filter="all">전체 보기 (4)</button>
+      <button class="chip" data-filter="or">수술실 · 환자 관리</button>
+      <button class="chip" data-filter="os">정형외과 · Bio</button>
+    </div>
+
+    <div class="product-grid">
+      <!-- SurgiWarm -->
+      <article class="prod-card" data-cat="or">
+        <div class="prod-img-wrap contain">
+          <img src="img/surgiwarm.jpg" alt="SurgiWarm 써지웜 체온 유지 드레이프">
+          <div class="badge-row">
+            <span class="badge teal">급여 / 비급여</span>
+            <span class="badge">코드 K7301136</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-maker">제조사 · 씰리메드</div>
+          <h3 class="prod-title">SurgiWarm (써지웜)</h3>
+          <p class="prod-sub">수술 전·후 체온 유지와 부종·혈전 예방을 한 벌로 해결하는 기모 바디워머</p>
+          <div class="spec-list">
+            <div class="spec-item"><div class="spec-k">핵심 소재</div><div class="spec-v">특허 출원 기모 원단</div></div>
+            <div class="spec-item"><div class="spec-k">한벌 규격</div><div class="spec-v">850 × 1,500 mm</div></div>
+            <div class="spec-item"><div class="spec-k">급여 구성</div><div class="spec-v">써지웜 + 압박스타킹(상지)</div></div>
+            <div class="spec-item"><div class="spec-k">비급여 구성</div><div class="spec-v">써지웜 + 압박용 밴드</div></div>
+          </div>
+          <div class="prod-footer">
+            <button class="btn-outline" onclick="openModal('surgiwarm')">상세 스펙 · 급여정보</button>
+            <button class="btn-teal-sm" onclick="inquireProduct('SurgiWarm (써지웜)')">도입 문의</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Band Lock -->
+      <article class="prod-card" data-cat="or">
+        <div class="prod-img-wrap">
+          <img src="img/bandlock.jpg" alt="Band Lock 밴드락 석션매트">
+          <div class="badge-row">
+            <span class="badge amber">비급여</span>
+            <span class="badge">NEW 120×90 추가</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-maker">제조사 · 씰리메드</div>
+          <h3 class="prod-title">Band Lock (밴드락 석션매트)</h3>
+          <p class="prod-sub">관절경 등 다량의 체액·세척액을 실시간 흡수·배출하는 1회용 석션매트</p>
+          <div class="spec-list">
+            <div class="spec-item"><div class="spec-k">구조 설계</div><div class="spec-v">메쉬·흡수·방수 3층 구조</div></div>
+            <div class="spec-item"><div class="spec-k">사이즈 라인업</div><div class="spec-v">190×90 / 120×90 cm</div></div>
+            <div class="spec-item"><div class="spec-k">안전 기능</div><div class="spec-v">미끄럼 방지 · 바닥 오염 차단</div></div>
+            <div class="spec-item"><div class="spec-k">패키지</div><div class="spec-v">석션매트 + 탄력 압박 밴드</div></div>
+          </div>
+          <div class="prod-footer">
+            <button class="btn-outline" onclick="openModal('bandlock')">사용방법 · 규격 보기</button>
+            <button class="btn-teal-sm" onclick="inquireProduct('Band Lock (밴드락 석션매트)')">도입 문의</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- GeniCem -->
+      <article class="prod-card" data-cat="os">
+        <div class="prod-img-wrap contain">
+          <img src="img/genicem.png" alt="GeniCem 제니셈 항생제 본 시멘트">
+          <div class="badge-row">
+            <span class="badge teal">급여 (치료재료)</span>
+            <span class="badge">ISO 5833 인증</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-maker">제조사 · 메타바이오메드</div>
+          <h3 class="prod-title">GeniCem (제니셈)</h3>
+          <p class="prod-sub">인공관절(Hip·Knee) 수술 감염 예방에 집중한 고함량 젠타마이신 PMMA 골시멘트</p>
+          <div class="spec-list">
+            <div class="spec-item"><div class="spec-k">항생제 함량</div><div class="spec-v">Gentamicin 4.22%</div></div>
+            <div class="spec-item"><div class="spec-k">경화 시간</div><div class="spec-v">11분 41초 (ISO 5833)</div></div>
+            <div class="spec-item"><div class="spec-k">권장 부위</div><div class="spec-v">Hip · Knee 인공관절</div></div>
+            <div class="spec-item"><div class="spec-k">분말 특성</div><div class="spec-v">균일 분포 · 높은 기공 침투</div></div>
+          </div>
+          <div class="prod-footer">
+            <button class="btn-outline" onclick="openModal('genicem')">성능 · 취급 가이드</button>
+            <button class="btn-teal-sm" onclick="inquireProduct('GeniCem (제니셈)')">도입 문의</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- SurgyBone -->
+      <article class="prod-card" data-cat="os">
+        <div class="prod-img-wrap contain">
+          <img src="img/surgybone.png" alt="SurgyBone 써지본 합성골이식재">
+          <div class="badge-row">
+            <span class="badge teal">급여 (치료재료)</span>
+            <span class="badge">100% β-TCP</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-maker">제조사 · 메타바이오메드</div>
+          <h3 class="prod-title">SurgyBone (써지본)</h3>
+          <p class="prod-sub">6~12개월 내 신생골로 치환되는 100% β-TCP 생체적합성 다공성 합성골이식재</p>
+          <div class="spec-list">
+            <div class="spec-item"><div class="spec-k">주성분</div><div class="spec-v">100% β-TCP (비동물성)</div></div>
+            <div class="spec-item"><div class="spec-k">기공률</div><div class="spec-v">입체 다공성 50~70%</div></div>
+            <div class="spec-item"><div class="spec-k">라인업</div><div class="spec-v">총 32개 모델 (3 Types)</div></div>
+            <div class="spec-item"><div class="spec-k">적용 수술</div><div class="spec-v">HTO · TKR · 척추·골절</div></div>
+          </div>
+          <div class="prod-footer">
+            <button class="btn-outline" onclick="openModal('surgybone')">라인업 · 급여기준</button>
+            <button class="btn-teal-sm" onclick="inquireProduct('SurgyBone (써지본)')">도입 문의</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="network" style="padding-top: 12px;">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">03 · HISTORY &amp; NETWORK</div>
+      <h2 class="sec-title">꾸준한 성장과 전국 물류·영업망</h2>
+      <p class="sec-desc">인천 본사의 R&amp;D·RA·QA 및 중앙 물류센터와 부산 지사를 중심으로 신속하게 공급합니다.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-year">2009</div><div class="tl-desc">MDSK 회사 설립</div></div>
+      <div class="tl-item"><div class="tl-year">2016</div><div class="tl-desc">국내 매출 200억 달성</div></div>
+      <div class="tl-item"><div class="tl-year">2023</div><div class="tl-desc">국내 매출 300억 달성</div></div>
+      <div class="tl-item"><div class="tl-year">2025</div><div class="tl-desc">매출 320억 돌파 (+20%)</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="photo-card">
+        <img src="img/hq.jpg" alt="MDSK 인천 본사 남광센트렉스">
+        <div class="photo-card-body">
+          <h3>인천 본사 (Main Office)</h3>
+          <p>인천광역시 부평구 부평대로 301 (청천동, 남광센트렉스)<br>10F 영업·물류·재고·재무 / 5F R&amp;D·RA·QA</p>
+        </div>
+      </div>
+      <div class="photo-card">
+        <img src="img/warehouse.jpg" alt="MDSK 물류 및 재고 관리 센터">
+        <div class="photo-card-body">
+          <h3>자체 물류·재고 시스템 &amp; 부산 지사</h3>
+          <p>2,000+ 취급 품목의 체계적 재고 관리와 부산 지사(South East Branch) 연계를 통한 신속한 전국 배송</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top: 12px;">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">04 · CONTACT US</div>
+      <h2 class="sec-title">제품 도입 및 대리점·병원 문의</h2>
+      <p class="sec-desc">샘플 요청, 급여 청구 가이드, 단가 및 납품 문의를 남겨주시면 담당 팀이 빠르게 연락드립니다.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="card">
+        <h3 style="margin-bottom:8px;">MDSK 총판 영업팀</h3>
+        <div class="info-row">
+          <span class="info-label">대표 전화 (영업팀)</span>
+          <a href="tel:010-5293-6450" class="info-val" style="color:var(--teal);">010-5293-6450</a>
+        </div>
+        <div class="info-row">
+          <span class="info-label">팩스 (FAX)</span>
+          <span class="info-val">032-362-7261</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">인천 본사 주소</span>
+          <span class="info-val">인천광역시 부평구 부평대로 301, 1001-2호 10층 (청천동, 남광센트렉스)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">주요 취급 영역</span>
+          <span class="info-val">수술 소모품 · OS 임플란트 · 의료 소모품 · Bio</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <form id="inquiryForm">
+          <div class="form-group">
+            <label for="org">병원명 / 업체명</label>
+            <input id="org" class="form-control" type="text" placeholder="예: OO정형외과 / OO메디칼" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">담당자 연락처</label>
+            <input id="phone" class="form-control" type="tel" placeholder="010-0000-0000" required>
+          </div>
+          <div class="form-group">
+            <label for="prod">관심 제품</label>
+            <select id="prod" class="form-control">
+              <option value="SurgiWarm (써지웜)">SurgiWarm (써지웜 · 체온유지 드레이프)</option>
+              <option value="Band Lock (밴드락 석션매트)">Band Lock (밴드락 석션매트)</option>
+              <option value="GeniCem (제니셈)">GeniCem (제니셈 · 항생제 본시멘트)</option>
+              <option value="SurgyBone (써지본)">SurgyBone (써지본 · 합성골이식재)</option>
+              <option value="기타 취급 품목 / 대리점 문의">기타 취급 품목 / 대리점 문의</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="msg">문의 내용</label>
+            <textarea id="msg" class="form-control" placeholder="샘플 요청, 견적, 급여 청구 자료 등 궁금하신 내용을 적어주세요."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">문의 접수하기</button>
+          <div id="formToast" class="toast">문의 초안이 저장되었습니다. 빠른 상담이 필요하시면 010-5293-6450으로 바로 전화 주세요.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
+    <div><strong>MDSK (주)메디시크</strong> · Total Medical Solution Partner</div>
+    <div>인천광역시 부평구 부평대로 301, 1001-2호 10층 · T. 010-5293-6450 · F. 032-362-7261</div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal-sheet">
+    <div class="modal-top">
+      <div>
+        <div id="mMaker" style="font-size:12px; font-weight:700; color:var(--teal);"></div>
+        <h3 id="mTitle" style="font-size:21px; font-weight:800;"></h3>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <p id="mDesc" style="font-size:14px; color:var(--text-muted);"></p>
+    <ul id="mList" class="modal-list"></ul>
+    <button id="mCta" class="btn btn-primary" style="width:100%;">이 제품 도입 문의하기</button>
+  </div>
+</div>
+
+<script>
+  const PRODUCTS = {
+    surgiwarm: {
+      maker: "제조사 씰리메드 · 급여 / 비급여",
+      title: "SurgiWarm (써지웜)",
+      desc: "부직포 대비 부드러운 특허 출원 기모(Fleece) 안감으로 저온화상을 예방하고, 수술 전·후 체온 유지(36.0℃ 이상)와 부종·혈전 관리를 한 번에 제공합니다.",
+      items: [
+        ["한벌 구성 모델", "XS-BW15085S (드레이프 850 × 1,500 mm, 기모 면이 피부 쪽)"],
+        ["심평원 급여 코드", "K7301136 (VENOCARE-A) · 일반 급여 (선별급여 아님)"],
+        ["급여 상한 금액", "편측 36,620원 / 양측 73,240원 (2025-12-01 적용)"],
+        ["세트 선택 운용", "급여: 써지웜 + 상지 압박스타킹 2EA / 비급여: 써지웜 + 압박용 밴드"]
+      ],
+      selectVal: "SurgiWarm (써지웜)"
+    },
+    bandlock: {
+      maker: "제조사 씰리메드 · 비급여",
+      title: "Band Lock (밴드락 석션매트)",
+      desc: "관절경 수술 등 체액·세척액이 많이 발생하는 수술실 바닥에 깔고 석션통에 연결해 실시간으로 체액을 배출하는 1회용 석션매트입니다.",
+      items: [
+        ["특수 3층 구조", "메쉬층(체액 포집·미끄럼 방지) + 흡수층(혈액·체액 흡수) + 방수층(바닥 오염 차단)"],
+        ["사용 방법", "1. 바닥에 펼치기 → 2. 호스를 석션통에 연결 → 3. 수술 중 실시간 배출 후 폐기"],
+        ["사이즈 라인업", "기존 대형 190 × 90 cm + 신규 소형 120 × 90 cm (NEW)"],
+        ["패키지 구성", "Band Lock 매트 + 탄력 압박용 밴드 일체 제공"]
+      ],
+      selectVal: "Band Lock (밴드락 석션매트)"
+    },
+    genicem: {
+      maker: "제조사 메타바이오메드 · 급여 (치료재료)",
+      title: "GeniCem (제니셈)",
+      desc: "인공관절(Hip·Knee) 치환술 시 감염 예방을 위해 Gentamicin Sulfate 4.22%를 균일하게 함유한 고성능 PMMA 골시멘트입니다.",
+      items: [
+        ["항생제 함량", "Gentamicin Sulfate 4.22% (타사 1.96% 대비 약 2배 수준)"],
+        ["경화 및 작업 시간", "Setting Time 11분 41초 (ISO 5833 기준 3~15분 내 안정적 경화)"],
+        ["골 침투력 & 접착력", "고운 미세 분말 PMMA로 골 기공 침투력 및 임플란트 고정력 우수"],
+        ["혼합 사용 팁", "초기 저속 혼합 최소 45초 이상 믹싱 · 장갑에 생리식염수 도포 권장"]
+      ],
+      selectVal: "GeniCem (제니셈)"
+    },
+    surgybone: {
+      maker: "제조사 메타바이오메드 · 급여 (치료재료)",
+      title: "SurgyBone (써지본 합성골이식재)",
+      desc: "인체·동물 유래 성분 없는 100% β-TCP 소재로 감염·면역 반응 위험이 없으며, 다공성 구조(50~70%)를 통해 6~12개월 내 신생골로 치환됩니다.",
+      items: [
+        ["Wedge Spacer (6종)", "HTO 근위경골절골술 · 하중 지지 및 각도 유지 (35×25 / 45×35, 두께 7·10·13mm)"],
+        ["Cylinder & Tapered (8종)", "TKR 인공슬관절전치환술 · 구조적 결손부 채움 (Cylinder 5종, Tapered 3종)"],
+        ["Chips & Granules (18종)", "척추·관절염·골절 충전 · 입자 2~4 / 4~6 / 6~8mm, 3~30cc"],
+        ["급여 기준 (HIRA)", "자가골 사용이 어려운 골결손에 요양급여 인정 (타 골대체제 병용 및 TKR IM hole 불인정)"]
+      ],
+      selectVal: "SurgyBone (써지본)"
+    }
+  };
+
+  // Filter
+  document.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.prod-card').forEach(card => {
+        card.style.display = (f === 'all' || card.dataset.cat === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Modal
+  function openModal(key) {
+    const p = PRODUCTS[key];
+    document.getElementById('mMaker').textContent = p.maker;
+    document.getElementById('mTitle').textContent = p.title;
+    document.getElementById('mDesc').textContent = p.desc;
+    const ul = document.getElementById('mList');
+    ul.innerHTML = p.items.map(([k, v]) => `<li><strong>${k}</strong>${v}</li>`).join('');
+    document.getElementById('mCta').onclick = () => {
+      closeModal();
+      inquireProduct(p.selectVal);
+    };
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+  }
+
+  function inquireProduct(val) {
+    const sel = document.getElementById('prod');
+    sel.value = val;
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('org').focus(), 350);
+  }
+
+  // Form
+  document.getElementById('inquiryForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const entry = {
+      org: document.getElementById('org').value,
+      phone: document.getElementById('phone').value,
+      prod: document.getElementById('prod').value,
+      msg: document.getElementById('msg').value,
+      at: new Date().toISOString()
+    };
+    try { localStorage.setItem('mdsk_last_inquiry', JSON.stringify(entry)); } catch (_) {}
+    document.getElementById('formToast').classList.add('show');
+  });
+</script>
+</body>
+</html>
