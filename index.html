@@ -456,12 +456,7 @@
   .product-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  @media (min-width: 760px) {
-    .product-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    max-width: 680px;
   }
 
   .prod-card {
@@ -470,13 +465,16 @@
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow);
-    display: flex;
+    display: none;
     flex-direction: column;
+  }
+  .prod-card.is-active {
+    display: flex;
   }
 
   .prod-img-wrap {
     position: relative;
-    height: 210px;
+    height: 250px;
     background: #ffffff;
     display: flex;
     align-items: center;
@@ -900,7 +898,7 @@
       <a href="#company">회사소개</a>
       <a href="#products">총판제품</a>
       <a href="#network">연혁·네트워크</a>
-      <a href="#contact" class="nav-cta">도입문의</a>
+      <a href="#contact" class="nav-cta">도입·협력문의</a>
     </nav>
   </div>
 </header>
@@ -912,7 +910,7 @@
     <p>2009년 설립 이래 수술 소모품, 정형외과 임플란트, 바이오 의료기기까지 전국 병·의원의 수술 효율과 환자 안전을 높이는 전문 파트너입니다.</p>
     <div class="hero-actions">
       <a href="#products" class="btn btn-primary">총판제품 보기</a>
-      <a href="#contact" class="btn btn-ghost">제품·납품 문의하기</a>
+      <a href="#contact" class="btn btn-ghost">제품·협력 문의하기</a>
     </div>
 
     <div class="hero-visual">
@@ -971,14 +969,15 @@
     </div>
 
     <div class="filter-row">
-      <button class="chip active" data-filter="all">전체 보기 (4)</button>
-      <button class="chip" data-filter="or">수술실 · 환자 관리</button>
-      <button class="chip" data-filter="os">정형외과 · Bio</button>
+      <button class="chip active" data-prod="surgiwarm">SurgiWarm (써지웜)</button>
+      <button class="chip" data-prod="bandlock">Band Lock (밴드락)</button>
+      <button class="chip" data-prod="genicem">GeniCem (제니셈)</button>
+      <button class="chip" data-prod="surgybone">SurgyBone (써지본)</button>
     </div>
 
     <div class="product-grid">
       <!-- SurgiWarm -->
-      <article class="prod-card" data-cat="or">
+      <article class="prod-card is-active" data-prod="surgiwarm">
         <div class="prod-img-wrap contain">
           <img src="img/surgiwarm.jpg" alt="SurgiWarm 써지웜 체온 유지 드레이프">
           <div class="badge-row">
@@ -1004,7 +1003,7 @@
       </article>
 
       <!-- Band Lock -->
-      <article class="prod-card" data-cat="or">
+      <article class="prod-card" data-prod="bandlock">
         <div class="prod-img-wrap">
           <img src="img/bandlock.jpg" alt="Band Lock 밴드락 석션매트">
           <div class="badge-row">
@@ -1030,7 +1029,7 @@
       </article>
 
       <!-- GeniCem -->
-      <article class="prod-card" data-cat="os">
+      <article class="prod-card" data-prod="genicem">
         <div class="prod-img-wrap contain">
           <img src="img/genicem.png" alt="GeniCem 제니셈 항생제 본 시멘트">
           <div class="badge-row">
@@ -1056,7 +1055,7 @@
       </article>
 
       <!-- SurgyBone -->
-      <article class="prod-card" data-cat="os">
+      <article class="prod-card" data-prod="surgybone">
         <div class="prod-img-wrap contain">
           <img src="img/surgybone.png" alt="SurgyBone 써지본 합성골이식재">
           <div class="badge-row">
@@ -1141,8 +1140,8 @@
   <div class="container">
     <div class="sec-head">
       <div class="sec-eyebrow">04 · CONTACT US</div>
-      <h2 class="sec-title">제품 도입 및 대리점·병원 문의</h2>
-      <p class="sec-desc">샘플 요청, 급여 청구 가이드, 단가 및 납품 문의를 남겨주시면 담당 팀이 빠르게 연락드립니다.</p>
+      <h2 class="sec-title">제품 도입 및 협력 문의</h2>
+      <p class="sec-desc">제품 샘플·견적·급여 청구 가이드부터 제조사·대리점 협력 제안까지 남겨주시면 빠르게 연락드립니다.</p>
     </div>
 
     <div class="contact-grid">
@@ -1165,6 +1164,13 @@
       <div class="card">
         <form id="inquiryForm">
           <div class="form-group">
+            <label for="inqType">문의 구분</label>
+            <select id="inqType" class="form-control">
+              <option value="제품 도입 문의">제품 도입 문의 (병원 · 의료진)</option>
+              <option value="협력 · 대리점 문의">협력 · 대리점 문의 (제조사 · 유통 파트너)</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label for="org">병원명 / 업체명</label>
             <input id="org" class="form-control" type="text" placeholder="예: OO정형외과 / OO메디칼" required>
           </div>
@@ -1173,18 +1179,18 @@
             <input id="phone" class="form-control" type="tel" placeholder="010-0000-0000" required>
           </div>
           <div class="form-group">
-            <label for="prod">관심 제품</label>
+            <label for="prod">관심 제품 / 협력 분야</label>
             <select id="prod" class="form-control">
               <option value="SurgiWarm (써지웜)">SurgiWarm (써지웜 · 체온유지 드레이프)</option>
               <option value="Band Lock (밴드락 석션매트)">Band Lock (밴드락 석션매트)</option>
               <option value="GeniCem (제니셈)">GeniCem (제니셈 · 항생제 본시멘트)</option>
               <option value="SurgyBone (써지본)">SurgyBone (써지본 · 합성골이식재)</option>
-              <option value="기타 취급 품목 / 대리점 문의">기타 취급 품목 / 대리점 문의</option>
+              <option value="기타 취급 품목 / 대리점·제조사 협력">기타 취급 품목 / 대리점·제조사 협력</option>
             </select>
           </div>
           <div class="form-group">
             <label for="msg">문의 내용</label>
-            <textarea id="msg" class="form-control" placeholder="샘플 요청, 견적, 급여 청구 자료 등 궁금하신 내용을 적어주세요."></textarea>
+            <textarea id="msg" class="form-control" placeholder="샘플 요청, 견적, 급여 청구 자료, 협력·대리점 제안 등 내용을 적어주세요."></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;">문의 접수하기</button>
           <div id="formToast" class="toast">문의 초안이 저장되었습니다. 빠른 상담이 필요하시면 032-362-7261로 바로 전화 주세요.</div>
@@ -1268,14 +1274,14 @@
     }
   };
 
-  // Filter
+  // Product Tabs (1 at a time)
   document.querySelectorAll('.chip').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const f = btn.dataset.filter;
+      const p = btn.dataset.prod;
       document.querySelectorAll('.prod-card').forEach(card => {
-        card.style.display = (f === 'all' || card.dataset.cat === f) ? 'flex' : 'none';
+        card.classList.toggle('is-active', card.dataset.prod === p);
       });
     });
   });
