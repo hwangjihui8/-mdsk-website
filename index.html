@@ -172,6 +172,36 @@
     color: #fff;
   }
 
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: all 0.15s;
+  }
+  .lang-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+
   /* Hero */
   .hero {
     background: linear-gradient(135deg, #071930 0%, #0b2545 55%, #0f3d56 100%);
@@ -900,6 +930,10 @@
       <a href="#network">연혁·네트워크</a>
       <a href="#contact" class="nav-cta">도입·협력문의</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" data-lang="ko">KOR</button>
+      <button type="button" class="lang-btn" data-lang="en">ENG</button>
+    </div>
   </div>
 </header>
 
@@ -1316,6 +1350,7 @@
   document.getElementById('inquiryForm').addEventListener('submit', e => {
     e.preventDefault();
     const entry = {
+      type: document.getElementById('inqType').value,
       org: document.getElementById('org').value,
       phone: document.getElementById('phone').value,
       prod: document.getElementById('prod').value,
@@ -1324,6 +1359,235 @@
     };
     try { localStorage.setItem('mdsk_last_inquiry', JSON.stringify(entry)); } catch (_) {}
     document.getElementById('formToast').classList.add('show');
+  });
+
+  // Bilingual KOR / ENG Switcher
+  let currentLang = 'ko';
+  const PRODUCTS_EN = {
+    surgiwarm: {
+      maker: "Manufacturer: Sealymed · Reimbursed / Non-reimbursed",
+      title: "SurgiWarm",
+      desc: "Patented soft fleece lining prevents low-temperature burns compared to non-woven fabrics, maintaining perioperative body temperature (36.0°C+) while managing edema and DVT.",
+      items: [
+        ["Set Model", "XS-BW15085S (Drape 850 × 1,500 mm, fleece side toward skin)"],
+        ["HIRA Code", "K7301136 (VENOCARE-A) · Standard Reimbursement"],
+        ["Price Ceiling", "Unilateral KRW 36,620 / Bilateral KRW 73,240 (Eff. 2025-12-01)"],
+        ["Set Options", "Reimbursed: SurgiWarm + Upper-limb Stockings (2EA) / Non-reimbursed: + Compression Band"]
+      ],
+      selectVal: "SurgiWarm (써지웜)"
+    },
+    bandlock: {
+      maker: "Manufacturer: Sealymed · Non-reimbursed",
+      title: "Band Lock (Suction Mat)",
+      desc: "3-layer design (Polyester Mesh + High-absorbent Non-woven + Waterproof PE) rapidly absorbs and drains large volumes of irrigation fluid during arthroscopy.",
+      items: [
+        ["Standard Model", "XS-SML19090 (190 × 90 cm) · Covers full surgical bed"],
+        ["Compact Model", "XS-SML12090 (120 × 90 cm) · Newly added for tight OR spaces"],
+        ["Key Benefits", "Non-slip backing prevents OR falls, easy disposal, reduces turnover time"],
+        ["Set Package", "Disposable Suction Mat + Elastic Compression Band"]
+      ],
+      selectVal: "Band Lock (밴드락 석션매트)"
+    },
+    genicem: {
+      maker: "Manufacturer: Meta Biomed · Reimbursed",
+      title: "GeniCem (Antibiotic Bone Cement)",
+      desc: "High-dose gentamicin PMMA bone cement engineered to minimize infection risk in Total Hip and Knee Arthroplasty.",
+      items: [
+        ["Active Ingredient", "Gentamicin Sulfate 4.22% (High-concentration antibiotic)"],
+        ["Curing Profile", "11 min 41 sec (Certified to ISO 5833 standards)"],
+        ["Handling", "Uniform powder distribution for deep trabecular bone penetration"],
+        ["Indications", "Primary & revision Hip / Knee joint replacement fixation"]
+      ],
+      selectVal: "GeniCem (제니셈)"
+    },
+    surgybone: {
+      maker: "Manufacturer: Meta Biomed · Reimbursed",
+      title: "SurgyBone (Synthetic Bone Graft)",
+      desc: "100% synthetic β-TCP with zero human or animal origin, featuring 50–70% interconnected porosity that remodels into new bone within 6–12 months.",
+      items: [
+        ["Wedge Spacer (6)", "HTO (High Tibial Osteotomy) · Structural load & angle support"],
+        ["Cylinder & Tapered (8)", "TKR bone defect filling (5 Cylinder, 3 Tapered models)"],
+        ["Chips & Granules (18)", "Spine, arthritis & trauma void filling (2–8mm, 3–30cc)"],
+        ["Reimbursement", "Covered under HIRA for bone defects where autograft is impractical"]
+      ],
+      selectVal: "SurgyBone (써지본)"
+    }
+  };
+
+  // Patch openModal to respect currentLang
+  const _origOpenModal = openModal;
+  openModal = function(key) {
+    if (currentLang === 'en') {
+      const p = PRODUCTS_EN[key];
+      document.getElementById('mMaker').textContent = p.maker;
+      document.getElementById('mTitle').textContent = p.title;
+      document.getElementById('mDesc').textContent = p.desc;
+      document.getElementById('mList').innerHTML = p.items.map(([k, v]) => `<li><strong>${k}</strong>${v}</li>`).join('');
+      document.getElementById('mCta').textContent = 'Inquire About This Product';
+      document.getElementById('mCta').onclick = () => {
+        closeModal();
+        inquireProduct(p.selectVal);
+      };
+      document.getElementById('modalBackdrop').classList.add('open');
+    } else {
+      document.getElementById('mCta').textContent = '이 제품 도입 문의하기';
+      _origOpenModal(key);
+    }
+  };
+
+  const EN_TEXT = [
+    ['.brand-name', 'MDSK MEDISEEK'],
+    ['nav a[href="#company"]', 'Company'],
+    ['nav a[href="#products"]', 'Products'],
+    ['nav a[href="#network"]', 'History & Network'],
+    ['nav a[href="#contact"]', 'Contact Us'],
+    ['.hero h1', 'Seeking & Delivering Better<br>Medical Technologies', true],
+    ['.hero p', 'Since 2009, MDSK has been a trusted partner to hospitals nationwide, providing surgical consumables, orthopedic implants, and bio-medical solutions for safer, more efficient operating rooms.'],
+    ['.hero .btn-primary', 'View Exclusive Products'],
+    ['.hero .btn-ghost', 'Product & Partnership Inquiry'],
+    ['#company .sec-title', 'Medical + Seek = MEDISEEK'],
+    ['#company .sec-desc', 'We propose optimal solutions for hospitals based on proven technologies and clinical workflow efficiency.'],
+    ['#company .vision-card:nth-child(1) h3', 'Proven Quality & Safety'],
+    ['#company .vision-card:nth-child(1) p', 'Supplying only certified products meeting ISO 5833 & HIRA standards'],
+    ['#company .vision-card:nth-child(2) h3', 'Surgical Workflow Efficiency'],
+    ['#company .vision-card:nth-child(2) p', 'Faster OR preparation and streamlined disposal for clinical teams'],
+    ['#company .vision-card:nth-child(3) h3', 'Tailored Hospital Value'],
+    ['#company .vision-card:nth-child(3) p', 'Flexible reimbursement options & reliable nationwide logistics'],
+    ['#products .sec-title', 'MDSK Exclusive Products'],
+    ['#products .sec-desc', 'Four core product lines engineered for OR infection prevention and patient safety.'],
+    ['.chip[data-prod="surgiwarm"]', 'SurgiWarm'],
+    ['.chip[data-prod="bandlock"]', 'Band Lock'],
+    ['.chip[data-prod="genicem"]', 'GeniCem'],
+    ['.chip[data-prod="surgybone"]', 'SurgyBone'],
+    ['.prod-card[data-prod="surgiwarm"] .badge-row .badge:nth-child(1)', 'Reimbursed / Non'],
+    ['.prod-card[data-prod="surgiwarm"] .badge-row .badge:nth-child(2)', 'Code K7301136'],
+    ['.prod-card[data-prod="surgiwarm"] .prod-maker', 'Manufacturer · Sealymed'],
+    ['.prod-card[data-prod="surgiwarm"] .prod-title', 'SurgiWarm'],
+    ['.prod-card[data-prod="surgiwarm"] .prod-sub', 'Fleece-lined body warmer for perioperative normothermia and edema/DVT prevention'],
+    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(1) .spec-k', 'Material'],
+    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(1) .spec-v', 'Patented Soft Fleece'],
+    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(2) .spec-k', 'Dimensions'],
+    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(2) .spec-v', '850 × 1,500 mm'],
+    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(3) .spec-k', 'Reimbursed Set'],
+    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(3) .spec-v', 'SurgiWarm + Arm Stockings'],
+    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(4) .spec-k', 'Non-Reimbursed'],
+    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(4) .spec-v', 'SurgiWarm + Compression Band'],
+    ['.prod-card[data-prod="surgiwarm"] .btn-outline', 'Specs & Reimbursement'],
+    ['.prod-card[data-prod="surgiwarm"] .btn-teal-sm', 'Inquire'],
+    ['.prod-card[data-prod="bandlock"] .badge-row .badge:nth-child(1)', 'Non-Reimbursed'],
+    ['.prod-card[data-prod="bandlock"] .badge-row .badge:nth-child(2)', 'NEW 120×90'],
+    ['.prod-card[data-prod="bandlock"] .prod-maker', 'Manufacturer · Sealymed'],
+    ['.prod-card[data-prod="bandlock"] .prod-title', 'Band Lock (Suction Mat)'],
+    ['.prod-card[data-prod="bandlock"] .prod-sub', 'Disposable suction mat for real-time absorption & drainage of surgical irrigation fluids'],
+    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(1) .spec-k', 'Structure'],
+    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(1) .spec-v', '3-Layer (Mesh·Absorb·PE)'],
+    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(2) .spec-k', 'Sizes'],
+    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(2) .spec-v', '190×90 / 120×90 cm'],
+    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(3) .spec-k', 'Safety'],
+    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(3) .spec-v', 'Non-Slip · Clean OR Floor'],
+    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(4) .spec-k', 'Package'],
+    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(4) .spec-v', 'Suction Mat + Elastic Band'],
+    ['.prod-card[data-prod="bandlock"] .btn-outline', 'Usage & Sizes'],
+    ['.prod-card[data-prod="bandlock"] .btn-teal-sm', 'Inquire'],
+    ['.prod-card[data-prod="genicem"] .badge-row .badge:nth-child(1)', 'Reimbursed'],
+    ['.prod-card[data-prod="genicem"] .badge-row .badge:nth-child(2)', 'ISO 5833'],
+    ['.prod-card[data-prod="genicem"] .prod-maker', 'Manufacturer · Meta Biomed'],
+    ['.prod-card[data-prod="genicem"] .prod-title', 'GeniCem'],
+    ['.prod-card[data-prod="genicem"] .prod-sub', 'High-dose gentamicin PMMA bone cement for infection prevention in Hip & Knee arthroplasty'],
+    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(1) .spec-k', 'Antibiotic'],
+    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(1) .spec-v', 'Gentamicin 4.22%'],
+    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(2) .spec-k', 'Setting Time'],
+    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(2) .spec-v', '11m 41s (ISO 5833)'],
+    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(3) .spec-k', 'Application'],
+    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(3) .spec-v', 'Hip · Knee Arthroplasty'],
+    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(4) .spec-k', 'Powder'],
+    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(4) .spec-v', 'Uniform · High Penetration'],
+    ['.prod-card[data-prod="genicem"] .btn-outline', 'Specs & Guide'],
+    ['.prod-card[data-prod="genicem"] .btn-teal-sm', 'Inquire'],
+    ['.prod-card[data-prod="surgybone"] .badge-row .badge:nth-child(1)', 'Reimbursed'],
+    ['.prod-card[data-prod="surgybone"] .prod-maker', 'Manufacturer · Meta Biomed'],
+    ['.prod-card[data-prod="surgybone"] .prod-title', 'SurgyBone'],
+    ['.prod-card[data-prod="surgybone"] .prod-sub', '100% β-TCP porous synthetic bone graft that remodels into new bone within 6–12 months'],
+    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(1) .spec-k', 'Composition'],
+    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(1) .spec-v', '100% β-TCP (Synthetic)'],
+    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(2) .spec-k', 'Porosity'],
+    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(2) .spec-v', '3D Porous 50–70%'],
+    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(3) .spec-k', 'Lineup'],
+    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(3) .spec-v', '32 Models (3 Types)'],
+    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(4) .spec-k', 'Indications'],
+    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(4) .spec-v', 'HTO · TKR · Spine & Trauma'],
+    ['.prod-card[data-prod="surgybone"] .btn-outline', 'Lineup & HIRA'],
+    ['.prod-card[data-prod="surgybone"] .btn-teal-sm', 'Inquire'],
+    ['#network .sec-title', 'History & Nationwide Network'],
+    ['#network .sec-desc', 'Fast nationwide supply centered on our Incheon HQ logistics hub and Busan branch.'],
+    ['.timeline-title', 'MDSK Founding & Steady Growth'],
+    ['.tl-item:nth-child(1) .tl-desc', 'Company Founded'],
+    ['.tl-item:nth-child(2) .tl-desc', 'KRW 20B Revenue'],
+    ['.tl-item:nth-child(3) .tl-desc', 'KRW 30B Revenue'],
+    ['.tl-item:nth-child(4) .tl-desc', 'KRW 32B Revenue'],
+    ['#network .photo-card:nth-child(1) h3', 'Incheon HQ (Main Office)'],
+    ['#network .photo-card:nth-child(1) p', '10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon (Namkwang Centrex)'],
+    ['#network .photo-card:nth-child(2) h3', 'Logistics Center & Busan Branch'],
+    ['#network .photo-card:nth-child(2) p', 'Systematic inventory management for 2,000+ SKUs and rapid nationwide delivery via our Busan branch'],
+    ['#contact .sec-title', 'Product & Partnership Inquiry'],
+    ['#contact .sec-desc', 'Reach out for product samples, quotations, reimbursement guides, or distributor/manufacturer partnerships.'],
+    ['#contact .contact-grid > .card:nth-child(1) h3', 'MDSK MEDISEEK'],
+    ['#contact .info-row:nth-child(2) .info-label', 'Main Phone'],
+    ['#contact .info-row:nth-child(3) .info-label', 'Incheon HQ'],
+    ['#contact .info-row:nth-child(3) .info-val', '10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon, Korea'],
+    ['#contact .info-row:nth-child(4) .info-label', 'Core Portfolio'],
+    ['#contact .info-row:nth-child(4) .info-val', 'Surgical Consumables · OS Implants · Medical Supplies · Bio'],
+    ['label[for="inqType"]', 'Inquiry Type'],
+    ['#inqType option[value="제품 도입 문의"]', 'Product Adoption Inquiry (Hospitals · Clinics)'],
+    ['#inqType option[value="협력 · 대리점 문의"]', 'Partnership / Distributor Inquiry (Manufacturers · Partners)'],
+    ['label[for="org"]', 'Hospital / Company Name'],
+    ['label[for="phone"]', 'Contact Number'],
+    ['label[for="prod"]', 'Product / Partnership Area'],
+    ['#prod option[value="SurgiWarm (써지웜)"]', 'SurgiWarm (Patient Warming Drape)'],
+    ['#prod option[value="Band Lock (밴드락 석션매트)"]', 'Band Lock (Disposable Suction Mat)'],
+    ['#prod option[value="GeniCem (제니셈)"]', 'GeniCem (Antibiotic Bone Cement)'],
+    ['#prod option[value="SurgyBone (써지본)"]', 'SurgyBone (Synthetic Bone Graft)'],
+    ['#prod option[value="기타 취급 품목 / 대리점·제조사 협력"]', 'Other Products / Distributor & Manufacturer Partnership'],
+    ['label[for="msg"]', 'Message'],
+    ['#inquiryForm button[type="submit"]', 'Submit Inquiry'],
+    ['#formToast', 'Inquiry draft saved. For immediate assistance, please call +82-32-362-7261.'],
+    ['footer .container div:nth-child(1)', '<strong>MDSK MEDISEEK Co., Ltd.</strong> · Total Medical Solution Partner', true],
+    ['footer .container div:nth-child(2)', '10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon · T. +82-32-362-7261']
+  ];
+
+  const EN_PLACEHOLDERS = [
+    ['#org', 'e.g., Seoul Orthopedic Hospital / ABC Medical'],
+    ['#msg', 'Please share your inquiry regarding samples, pricing, reimbursement, or partnership.']
+  ];
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    EN_TEXT.forEach(([sel, enVal, isHtml]) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      if (el.dataset.koVal === undefined) {
+        el.dataset.koVal = isHtml ? el.innerHTML : el.textContent;
+      }
+      if (isHtml) {
+        el.innerHTML = lang === 'en' ? enVal : el.dataset.koVal;
+      } else {
+        el.textContent = lang === 'en' ? enVal : el.dataset.koVal;
+      }
+    });
+    EN_PLACEHOLDERS.forEach(([sel, enPh]) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      if (el.dataset.koPh === undefined) el.dataset.koPh = el.placeholder;
+      el.placeholder = lang === 'en' ? enPh : el.dataset.koPh;
+    });
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
   });
 </script>
 </body>
