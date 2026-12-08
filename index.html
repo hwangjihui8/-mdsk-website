@@ -596,6 +596,76 @@
     cursor: pointer;
   }
 
+  .timeline-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .timeline-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 18px;
+  }
+  .timeline-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 12px;
+  }
+  @media (min-width: 640px) {
+    .timeline-track {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+  }
+  .tl-item {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+  .tl-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--navy);
+    margin: 0 auto 10px;
+    border: 3px solid var(--surface);
+    box-shadow: 0 0 0 2px var(--border);
+  }
+  .tl-item.is-latest .tl-dot {
+    background: var(--teal);
+    box-shadow: 0 0 0 2px #99f6e4;
+  }
+  .tl-year {
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .tl-item.is-latest .tl-year {
+    color: var(--teal);
+  }
+  .tl-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
   /* Network & History */
   .grid-2 {
     display: grid;
@@ -1017,9 +1087,35 @@
 <section id="network" style="padding-top: 12px;">
   <div class="container">
     <div class="sec-head">
-      <div class="sec-eyebrow">03 · INFRASTRUCTURE &amp; NETWORK</div>
-      <h2 class="sec-title">전국 물류·영업 네트워크</h2>
-      <p class="sec-desc">인천 본사의 R&amp;D·RA·QA 및 중앙 물류센터와 부산 지사를 중심으로 신속하게 공급합니다.</p>
+      <div class="sec-eyebrow">03 · HISTORY &amp; NETWORK</div>
+      <h2 class="sec-title">연혁 및 전국 물류·영업 네트워크</h2>
+      <p class="sec-desc">인천 본사 중앙 물류센터와 부산 지사를 중심으로 신속하게 공급합니다.</p>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-title">MDSK 설립과 꾸준한 성장</div>
+      <div class="timeline-track">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2009</div>
+          <div class="tl-desc">회사 설립</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2016</div>
+          <div class="tl-desc">매출 200억 달성</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2023</div>
+          <div class="tl-desc">매출 300억 달성</div>
+        </div>
+        <div class="tl-item is-latest">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2025</div>
+          <div class="tl-desc">매출 320억 달성</div>
+        </div>
+      </div>
     </div>
 
     <div class="grid-2">
@@ -1027,7 +1123,7 @@
         <img src="img/hq.jpg" alt="MDSK 인천 본사 남광센트렉스">
         <div class="photo-card-body">
           <h3>인천 본사 (Main Office)</h3>
-          <p>인천광역시 부평구 부평대로 301 (청천동, 남광센트렉스)<br>10F 영업·물류·재고·재무 / 5F R&amp;D·RA·QA</p>
+          <p>인천광역시 부평구 부평대로 301, 1001-2호 10층 (청천동, 남광센트렉스)</p>
         </div>
       </div>
       <div class="photo-card">
