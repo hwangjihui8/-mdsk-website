@@ -951,7 +951,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 32px 0;
+      padding: clamp(12px, 2.7vh, 32px) 0;
       scroll-margin-top: 61px;
       scroll-snap-align: start;
     }
@@ -959,11 +959,11 @@
     #products .sec-head,
     #network .sec-head,
     #contact .sec-head {
-      margin-bottom: 16px;
+      margin-bottom: clamp(6px, 1.35vh, 16px);
     }
     #company .company-banner {
-      max-width: 500px;
-      margin: 0 auto 14px;
+      max-width: clamp(300px, 42vh, 500px);
+      margin: 0 auto clamp(6px, 1.2vh, 14px);
     }
     #company .company-banner img {
       width: 100%;
@@ -972,7 +972,20 @@
     }
     #company .vision-img {
       aspect-ratio: auto;
-      height: 150px;
+      height: clamp(80px, 12.7vh, 150px);
+    }
+    .filter-row {
+      margin-bottom: clamp(8px, 1.7vh, 20px);
+    }
+    .prod-img-wrap {
+      height: clamp(140px, 21vh, 250px);
+    }
+    .prod-body {
+      padding: clamp(12px, 1.7vh, 20px);
+    }
+    .spec-list {
+      gap: clamp(5px, 0.68vh, 8px);
+      margin-bottom: clamp(8px, 1.35vh, 16px);
     }
   }
 </style>
