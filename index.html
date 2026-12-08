@@ -252,15 +252,16 @@
     border: 1px solid rgba(255, 255, 255, 0.22);
   }
 
-  .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+  .hero-visual {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
   }
-  @media (min-width: 720px) {
-    .hero-stats {
-      grid-template-columns: repeat(4, 1fr);
-    }
+  .hero-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .stat-card {
@@ -813,23 +814,8 @@
       <a href="#contact" class="btn btn-ghost">제품·납품 문의하기</a>
     </div>
 
-    <div class="hero-stats">
-      <div class="stat-card">
-        <div class="stat-val">2009</div>
-        <div class="stat-label">회사 설립 (업력 17년+)</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val">2,000+</div>
-        <div class="stat-label">취급 의료기기 품목 수</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val">RA·QA</div>
-        <div class="stat-label">전담 인허가·품질관리 조직</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val">인천·부산</div>
-        <div class="stat-label">본사 · 동남권 지사 물류망</div>
-      </div>
+    <div class="hero-visual">
+      <img src="img/hero-banner.jpg" alt="Medical +Seek - We continuously seek and deliver better medical technologies and surgical solutions." />
     </div>
   </div>
 </section>
