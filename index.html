@@ -749,15 +749,36 @@
     object-fit: cover;
     display: block;
   }
-  .photo-card.map-card img {
-    object-fit: contain;
-    background: #ffffff;
-    padding: 6px;
+  .photo-card.map-card {
+    display: flex;
+    flex-direction: column;
   }
-  .network-grid {
+  .photo-card.map-card .map-img-wrap {
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .photo-card.map-card .map-img-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    display: block;
+  }
+  .network-split {
     display: grid;
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+  .network-left {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .network-left .timeline-card {
+    margin-bottom: 0;
   }
   .photo-card-body {
     padding: 16px 18px;
@@ -1010,11 +1031,23 @@
     .timeline {
       margin-bottom: clamp(8px, 1.5vh, 18px);
     }
-    .grid-2, .network-grid {
+    .grid-2, .network-split, .network-left {
       gap: clamp(10px, 1.5vh, 18px);
     }
-    .network-grid {
-      grid-template-columns: repeat(3, 1fr);
+    .network-split {
+      grid-template-columns: 1.45fr 1fr;
+      align-items: stretch;
+    }
+    .photo-card.map-card {
+      height: 100%;
+    }
+    .photo-card.map-card .map-img-wrap {
+      flex: 1;
+      min-height: 0;
+    }
+    .photo-card.map-card .map-img-wrap img {
+      height: clamp(220px, 38vh, 420px);
+      max-height: none;
     }
     .photo-card img {
       height: clamp(110px, 16vh, 190px);
@@ -1267,49 +1300,56 @@
       <p class="sec-desc">인천 본사 중앙 물류센터와 부산 지사를 중심으로 신속하게 공급합니다.</p>
     </div>
 
-    <div class="timeline-card">
-      <div class="timeline-title">MDSK 설립과 꾸준한 성장</div>
-      <div class="timeline-track">
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-year">2009</div>
-          <div class="tl-desc">회사 설립</div>
+    <div class="network-split">
+      <div class="network-left">
+        <div class="timeline-card">
+          <div class="timeline-title">MDSK 설립과 꾸준한 성장</div>
+          <div class="timeline-track">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-year">2009</div>
+              <div class="tl-desc">회사 설립</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-year">2016</div>
+              <div class="tl-desc">매출 200억 달성</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-year">2023</div>
+              <div class="tl-desc">매출 300억 달성</div>
+            </div>
+            <div class="tl-item is-latest">
+              <div class="tl-dot"></div>
+              <div class="tl-year">2025</div>
+              <div class="tl-desc">매출 320억 달성</div>
+            </div>
+          </div>
         </div>
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-year">2016</div>
-          <div class="tl-desc">매출 200억 달성</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-year">2023</div>
-          <div class="tl-desc">매출 300억 달성</div>
-        </div>
-        <div class="tl-item is-latest">
-          <div class="tl-dot"></div>
-          <div class="tl-year">2025</div>
-          <div class="tl-desc">매출 320억 달성</div>
-        </div>
-      </div>
-    </div>
 
-    <div class="network-grid">
-      <div class="photo-card">
-        <img src="img/hq.jpg" alt="MDSK 인천 본사 남광센트렉스">
-        <div class="photo-card-body">
-          <h3>인천 본사 (Main Office)</h3>
-          <p>인천광역시 부평구 부평대로 301, 1001-2호 10층 (청천동, 남광센트렉스)</p>
+        <div class="grid-2">
+          <div class="photo-card">
+            <img src="img/hq.jpg" alt="MDSK 인천 본사 남광센트렉스">
+            <div class="photo-card-body">
+              <h3>인천 본사 (Main Office)</h3>
+              <p>인천광역시 부평구 부평대로 301, 1001-2호 10층 (청천동, 남광센트렉스)</p>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img src="img/warehouse.jpg" alt="MDSK 물류 및 재고 관리 센터">
+            <div class="photo-card-body">
+              <h3>자체 물류·재고 시스템 &amp; 부산 지사</h3>
+              <p>2,000+ 취급 품목의 체계적 재고 관리와 부산 지사(South East Branch) 연계를 통한 신속한 전국 배송</p>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="photo-card">
-        <img src="img/warehouse.jpg" alt="MDSK 물류 및 재고 관리 센터">
-        <div class="photo-card-body">
-          <h3>자체 물류·재고 시스템 &amp; 부산 지사</h3>
-          <p>2,000+ 취급 품목의 체계적 재고 관리와 부산 지사(South East Branch) 연계를 통한 신속한 전국 배송</p>
-        </div>
-      </div>
+
       <div class="photo-card map-card">
-        <img src="img/network-map.jpg" alt="전국 10+ 협력 대리점 네트워크 지도">
+        <div class="map-img-wrap">
+          <img src="img/network-map.jpg" alt="전국 10+ 협력 대리점 네트워크 지도">
+        </div>
         <div class="photo-card-body">
           <h3>전국 협력 대리점 네트워크</h3>
           <p>전국 각지에 10+ 의 협력 대리점들을 갖추고 있습니다.</p>
@@ -1678,12 +1718,12 @@
     ['.tl-item:nth-child(2) .tl-desc', 'KRW 20B Revenue'],
     ['.tl-item:nth-child(3) .tl-desc', 'KRW 30B Revenue'],
     ['.tl-item:nth-child(4) .tl-desc', 'KRW 32B Revenue'],
-    ['#network .photo-card:nth-child(1) h3', 'Incheon HQ (Main Office)'],
-    ['#network .photo-card:nth-child(1) p', '10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon (Namkwang Centrex)'],
-    ['#network .photo-card:nth-child(2) h3', 'Logistics Center & Busan Branch'],
-    ['#network .photo-card:nth-child(2) p', 'Systematic inventory management for 2,000+ SKUs and rapid nationwide delivery via our Busan branch'],
-    ['#network .photo-card:nth-child(3) h3', 'Nationwide Partner Network'],
-    ['#network .photo-card:nth-child(3) p', 'We operate a network of 10+ partner distributors across South Korea.'],
+    ['#network .network-left .photo-card:nth-child(1) h3', 'Incheon HQ (Main Office)'],
+    ['#network .network-left .photo-card:nth-child(1) p', '10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon (Namkwang Centrex)'],
+    ['#network .network-left .photo-card:nth-child(2) h3', 'Logistics Center & Busan Branch'],
+    ['#network .network-left .photo-card:nth-child(2) p', 'Systematic inventory management for 2,000+ SKUs and rapid nationwide delivery via our Busan branch'],
+    ['#network .map-card h3', 'Nationwide Partner Network'],
+    ['#network .map-card p', 'We operate a network of 10+ partner distributors across South Korea.'],
     ['#contact .sec-title', 'Product & Partnership Inquiry'],
     ['#contact .sec-desc', 'Reach out for product samples, quotations, reimbursement guides, or distributor/manufacturer partnerships.'],
     ['#contact .contact-grid > .card:nth-child(1) h3', 'MDSK MEDISEEK'],
