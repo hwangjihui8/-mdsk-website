@@ -206,7 +206,7 @@
   .hero {
     background: linear-gradient(135deg, #071930 0%, #0b2545 55%, #0f3d56 100%);
     color: #ffffff;
-    padding: 48px 0 44px;
+    padding: 48px 0 0;
     position: relative;
     overflow: hidden;
   }
@@ -287,15 +287,17 @@
   }
 
   .hero-visual {
-    border-radius: 16px;
+    width: 100%;
+    margin-top: 32px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
   }
   .hero-visual img {
     display: block;
     width: 100%;
     height: auto;
+    max-height: 620px;
+    object-fit: cover;
+    object-position: center 20%;
   }
 
   .stat-card {
@@ -946,10 +948,9 @@
       <a href="#products" class="btn btn-primary">총판제품 보기</a>
       <a href="#contact" class="btn btn-ghost">제품·협력 문의하기</a>
     </div>
-
-    <div class="hero-visual">
-      <img src="img/hero-banner.jpg" alt="MDSK 메디시크" />
-    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="img/hero-banner.jpg" alt="MDSK 메디시크" />
   </div>
 </section>
 
