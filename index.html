@@ -749,6 +749,16 @@
     object-fit: cover;
     display: block;
   }
+  .photo-card.map-card img {
+    object-fit: contain;
+    background: #ffffff;
+    padding: 6px;
+  }
+  .network-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
   .photo-card-body {
     padding: 16px 18px;
   }
@@ -1000,8 +1010,11 @@
     .timeline {
       margin-bottom: clamp(8px, 1.5vh, 18px);
     }
-    .grid-2 {
+    .grid-2, .network-grid {
       gap: clamp(10px, 1.5vh, 18px);
+    }
+    .network-grid {
+      grid-template-columns: repeat(3, 1fr);
     }
     .photo-card img {
       height: clamp(110px, 16vh, 190px);
@@ -1280,7 +1293,7 @@
       </div>
     </div>
 
-    <div class="grid-2">
+    <div class="network-grid">
       <div class="photo-card">
         <img src="img/hq.jpg" alt="MDSK 인천 본사 남광센트렉스">
         <div class="photo-card-body">
@@ -1293,6 +1306,13 @@
         <div class="photo-card-body">
           <h3>자체 물류·재고 시스템 &amp; 부산 지사</h3>
           <p>2,000+ 취급 품목의 체계적 재고 관리와 부산 지사(South East Branch) 연계를 통한 신속한 전국 배송</p>
+        </div>
+      </div>
+      <div class="photo-card map-card">
+        <img src="img/network-map.jpg" alt="전국 10+ 협력 대리점 네트워크 지도">
+        <div class="photo-card-body">
+          <h3>전국 협력 대리점 네트워크</h3>
+          <p>전국 각지에 10+ 의 협력 대리점들을 갖추고 있습니다.</p>
         </div>
       </div>
     </div>
@@ -1662,6 +1682,8 @@
     ['#network .photo-card:nth-child(1) p', '10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon (Namkwang Centrex)'],
     ['#network .photo-card:nth-child(2) h3', 'Logistics Center & Busan Branch'],
     ['#network .photo-card:nth-child(2) p', 'Systematic inventory management for 2,000+ SKUs and rapid nationwide delivery via our Busan branch'],
+    ['#network .photo-card:nth-child(3) h3', 'Nationwide Partner Network'],
+    ['#network .photo-card:nth-child(3) p', 'We operate a network of 10+ partner distributors across South Korea.'],
     ['#contact .sec-title', 'Product & Partnership Inquiry'],
     ['#contact .sec-desc', 'Reach out for product samples, quotations, reimbursement guides, or distributor/manufacturer partnerships.'],
     ['#contact .contact-grid > .card:nth-child(1) h3', 'MDSK MEDISEEK'],
