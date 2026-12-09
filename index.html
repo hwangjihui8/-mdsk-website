@@ -805,6 +805,44 @@
     }
   }
 
+  .contact-info-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+    overflow: hidden;
+  }
+  .contact-banner {
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-banner img {
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+  .contact-meta {
+    padding: 14px 18px;
+  }
+  .contact-meta h3 {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .contact-meta .info-row {
+    padding: 6px 0;
+    gap: 1px;
+  }
+  .contact-meta .info-label {
+    font-size: 10.5px;
+  }
+  .contact-meta .info-val {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
   .info-row {
     display: flex;
     flex-direction: column;
@@ -1057,6 +1095,16 @@
     }
     .contact-grid {
       gap: clamp(10px, 1.5vh, 18px);
+    }
+    .contact-banner img {
+      height: clamp(140px, 23vh, 225px);
+      max-height: none;
+    }
+    .contact-meta {
+      padding: clamp(10px, 1.4vh, 14px) clamp(14px, 1.8vh, 18px);
+    }
+    .contact-meta .info-row {
+      padding: clamp(4px, 0.55vh, 6px) 0;
     }
     .info-row {
       padding: clamp(6px, 1vh, 12px) 0;
@@ -1368,23 +1416,28 @@
     </div>
 
     <div class="contact-grid">
-      <div class="card">
-        <h3 style="margin-bottom:8px;">MDSK 메디시크</h3>
-        <div class="info-row">
-          <span class="info-label">대표 전화</span>
-          <a href="tel:032-362-7261" class="info-val" style="color:var(--teal);">032-362-7261</a>
+      <div class="card contact-info-card">
+        <div class="contact-banner">
+          <img src="img/contact-banner.jpg" alt="MDSK We Welcome New Partnerships">
         </div>
-        <div class="info-row">
-          <span class="info-label">팩스</span>
-          <span class="info-val">032-363-4151</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">인천 본사 주소</span>
-          <span class="info-val">인천광역시 부평구 부평대로 301, 1001-2호 10층 (청천동, 남광센트렉스)</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">주요 취급 영역</span>
-          <span class="info-val">수술 소모품 · OS 임플란트 · 의료 소모품 · Bio</span>
+        <div class="contact-meta">
+          <h3>MDSK 메디시크</h3>
+          <div class="info-row">
+            <span class="info-label">대표 전화</span>
+            <a href="tel:032-362-7261" class="info-val" style="color:var(--teal);">032-362-7261</a>
+          </div>
+          <div class="info-row">
+            <span class="info-label">팩스</span>
+            <span class="info-val">032-363-4151</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">인천 본사 주소</span>
+            <span class="info-val">인천광역시 부평구 부평대로 301, 1001-2호 10층 (청천동, 남광센트렉스)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">주요 취급 영역</span>
+            <span class="info-val">수술 소모품 · OS 임플란트 · 의료 소모품 · Bio</span>
+          </div>
         </div>
       </div>
 
