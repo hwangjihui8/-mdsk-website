@@ -286,6 +286,24 @@
     border: 1px solid rgba(255, 255, 255, 0.22);
   }
 
+  @keyframes heroZoom {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.065); }
+    100% { transform: scale(1); }
+  }
+  @keyframes heroFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .hero-inner {
+    animation: heroFadeUp 0.7s ease-out both;
+  }
   .hero-visual {
     width: 100%;
     margin-top: 32px;
@@ -298,6 +316,15 @@
     max-height: 620px;
     object-fit: cover;
     object-position: center 20%;
+    transform-origin: center 35%;
+    will-change: transform;
+    animation: heroZoom 16s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-inner,
+    .hero-visual img {
+      animation: none;
+    }
   }
 
   .stat-card {
