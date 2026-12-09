@@ -475,6 +475,29 @@
     padding: 14px 14px 18px;
     box-shadow: 0 16px 38px rgba(15, 23, 42, 0.07);
     overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+  }
+  @keyframes visionPop {
+    0% { transform: translateY(-4px) scale(0.97); }
+    55% { transform: translateY(-10px) scale(1.025); }
+    100% { transform: translateY(-6px) scale(1); }
+  }
+  .vision-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgba(29, 78, 216, 0.14);
+    border-color: rgba(29, 78, 216, 0.28);
+  }
+  .vision-card:active {
+    transform: translateY(-2px) scale(0.98);
+  }
+  .vision-card.is-selected {
+    transform: translateY(-6px);
+    border-color: rgba(29, 78, 216, 0.55);
+    box-shadow: 0 24px 48px rgba(29, 78, 216, 0.18), 0 0 0 3px rgba(29, 78, 216, 0.12);
+  }
+  .vision-card.is-popping {
+    animation: visionPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .vision-img {
     width: 100%;
@@ -483,6 +506,11 @@
     display: block;
     border-radius: 12px;
     background: #eef4f7;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vision-card:hover .vision-img,
+  .vision-card.is-selected .vision-img {
+    transform: scale(1.04);
   }
   .vision-body {
     padding: 14px 6px 4px;
@@ -512,6 +540,12 @@
     height: 2px;
     border-radius: 999px;
     background: rgba(29, 78, 216, 0.35);
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+  .vision-card.is-selected .pillar-tag::after,
+  .vision-card:hover .pillar-tag::after {
+    width: 44px;
+    background: #1d4ed8;
   }
   .card h3 {
     font-size: 17px;
@@ -1972,6 +2006,20 @@
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+
+  document.querySelectorAll('.vision-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const wasSelected = card.classList.contains('is-selected');
+      document.querySelectorAll('.vision-card').forEach(c => {
+        c.classList.remove('is-selected', 'is-popping');
+      });
+      if (!wasSelected) {
+        card.classList.add('is-selected');
+      }
+      void card.offsetWidth;
+      card.classList.add('is-popping');
+    });
   });
 </script>
 </body>
