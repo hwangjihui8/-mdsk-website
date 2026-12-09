@@ -631,160 +631,189 @@
     flex-shrink: 0;
   }
 
-  /* Products */
+  /* Products — Sejong Medical Minimal Gallery Style */
   #products {
-    background: url("img/products-bg.jpg") right top / cover no-repeat, #f5f9ff;
+    background: #ffffff;
     color: #0f172a;
+  }
+  #products .sec-head {
+    margin-bottom: 24px;
   }
   #products .sec-title {
     color: #0b1e3b;
   }
   #products .sec-desc {
-    color: #475569;
+    color: #64748b;
   }
-  .filter-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
+  .prod-dropdown {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 28px;
+    z-index: 20;
   }
-  .chip {
-    padding: 9px 16px;
-    border-radius: 999px;
-    border: 1px solid rgba(203, 213, 225, 0.75);
-    background: rgba(255, 255, 255, 0.92);
-    color: #334155;
-    font-size: 13px;
-    font-weight: 600;
+  .prod-dd-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    background: transparent;
+    border: none;
+    padding: 6px 2px;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-    transition: all 0.15s;
+    transition: opacity 0.15s ease;
   }
-  .chip.active {
-    background: linear-gradient(135deg, #0b2545 0%, #1d4ed8 100%);
-    color: #fff;
-    border-color: transparent;
-    box-shadow: 0 8px 18px rgba(29, 78, 216, 0.25);
+  .prod-dd-trigger:hover {
+    opacity: 0.72;
+  }
+  .prod-dd-caret {
+    font-size: 12px;
+    color: #0f172a;
+    transition: transform 0.2s ease;
+  }
+  .prod-dropdown.open .prod-dd-caret {
+    transform: rotate(180deg);
+  }
+  .prod-dd-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 240px;
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 0;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  }
+  .prod-dropdown.open .prod-dd-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .prod-dd-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 11px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: #64748b;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .prod-dd-item:hover,
+  .prod-dd-item.active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #f8fafc;
   }
 
   .product-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    max-width: 680px;
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
   }
 
   .prod-card {
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(226, 232, 240, 0.9);
-    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
     overflow: hidden;
-    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
+    width: 100%;
+    max-width: 360px;
+    padding: 32px 26px 28px;
+    text-align: center;
     display: none;
     flex-direction: column;
+    align-items: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
   }
   .prod-card.is-active {
     display: flex;
+    animation: heroFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .prod-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.06);
+    border-color: #cbd5e1;
   }
 
   .prod-img-wrap {
     position: relative;
-    height: 250px;
+    width: 100%;
+    height: 220px;
     background: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
     overflow: hidden;
   }
   .prod-img-wrap img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-  }
-  .prod-img-wrap.contain img {
     object-fit: contain;
-    padding: 12px;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
-
-  .badge-row {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(15, 23, 42, 0.82);
-    color: #fff;
-    backdrop-filter: blur(6px);
-  }
-  .badge.teal {
-    background: var(--teal);
-    color: #fff;
-  }
-  .badge.amber {
-    background: #d97706;
-    color: #fff;
+  .prod-card:hover .prod-img-wrap img {
+    transform: scale(1.03);
   }
 
   .prod-body {
-    padding: 20px;
+    width: 100%;
     display: flex;
     flex-direction: column;
-    flex: 1;
-  }
-  .prod-maker {
-    font-size: 12px;
-    font-weight: 700;
-    color: #1d4ed8;
-    margin-bottom: 4px;
+    align-items: center;
   }
   .prod-title {
     font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #0b1e3b;
-    margin-bottom: 4px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #0f172a;
+    margin-bottom: 6px;
   }
   .prod-sub {
-    font-size: 13.5px;
-    color: #475569;
-    margin-bottom: 14px;
-    word-break: keep-all;
-  }
-
-  .spec-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-  .spec-item {
-    background: #f4f7fc;
-    border: 1px solid rgba(226, 232, 240, 0.8);
-    border-radius: 12px;
-    padding: 9px 12px;
-  }
-  .spec-k {
-    font-size: 11px;
+    font-size: 14px;
     color: #64748b;
-  }
-  .spec-v {
-    font-size: 13px;
-    font-weight: 700;
-    color: #0f172a;
+    margin-bottom: 24px;
     word-break: keep-all;
   }
 
   .prod-footer {
-    margin-top: auto;
+    width: 100%;
     display: flex;
-    gap: 10px;
+    justify-content: center;
+  }
+  .btn-detail-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 38px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .btn-detail-pill:hover {
+    border-color: #0f172a;
+    background: #0f172a;
+    color: #ffffff;
   }
   .btn-outline {
     flex: 1;
@@ -1338,31 +1367,18 @@
     #company .vision-card {
       padding: clamp(12px, 1.5vh, 16px);
     }
-    .filter-row {
-      margin-bottom: clamp(8px, 1.7vh, 20px);
+    .prod-dropdown {
+      margin-bottom: clamp(16px, 2.6vh, 28px);
     }
     .product-grid {
-      max-width: none;
-      width: 100%;
+      justify-content: flex-start;
     }
-    .prod-card.is-active {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      align-items: stretch;
+    .prod-card {
+      max-width: 360px;
+      padding: clamp(22px, 3vh, 32px) 26px clamp(20px, 2.6vh, 28px);
     }
     .prod-img-wrap {
-      height: clamp(250px, 38vh, 380px);
-      min-height: clamp(250px, 38vh, 380px);
-      border-bottom: none;
-      border-right: 1px solid var(--border);
-    }
-    .prod-body {
-      padding: clamp(20px, 2.8vh, 32px);
-      justify-content: center;
-    }
-    .spec-list {
-      gap: clamp(5px, 0.68vh, 8px);
-      margin-bottom: clamp(8px, 1.35vh, 16px);
+      height: clamp(170px, 24vh, 230px);
     }
     .card {
       padding: clamp(12px, 1.7vh, 20px);
@@ -1437,16 +1453,13 @@
   /* Very short desktop windows (e.g. 1366×768 laptops at 125%) */
   @media (min-width: 900px) and (max-height: 730px) {
     .prod-img-wrap {
-      height: clamp(96px, 18vh, 160px);
+      height: clamp(130px, 20vh, 180px);
     }
-    .prod-body {
-      padding: 10px 12px;
+    .prod-card {
+      padding: 18px 22px;
     }
     .prod-sub {
-      margin-bottom: 8px;
-    }
-    .spec-item {
-      padding: 7px 9px;
+      margin-bottom: 14px;
     }
   }
 </style>
@@ -1539,114 +1552,72 @@
       <p class="sec-desc">수술실 감염 예방과 환자 안전을 위한 4대 핵심 라인업입니다.</p>
     </div>
 
-    <div class="filter-row">
-      <button class="chip active" data-prod="surgiwarm">기모바디워머 (써지웜)</button>
-      <button class="chip" data-prod="bandlock">석션매트 (락플레이트)</button>
-      <button class="chip" data-prod="genicem">본시멘트 (제니셈)</button>
-      <button class="chip" data-prod="surgybone">합성골 (써지본)</button>
+    <div class="prod-dropdown" id="prodDropdown">
+      <button type="button" class="prod-dd-trigger" id="prodDdTrigger" aria-expanded="false">
+        <span id="prodDdLabel">기모바디워머</span>
+        <span class="prod-dd-caret">▼</span>
+      </button>
+      <div class="prod-dd-menu" role="listbox">
+        <button type="button" class="prod-dd-item active" data-prod="surgiwarm">기모바디워머</button>
+        <button type="button" class="prod-dd-item" data-prod="bandlock">석션매트</button>
+        <button type="button" class="prod-dd-item" data-prod="genicem">본시멘트</button>
+        <button type="button" class="prod-dd-item" data-prod="surgybone">합성골</button>
+      </div>
     </div>
 
     <div class="product-grid">
       <!-- SurgiWarm -->
       <article class="prod-card is-active" data-prod="surgiwarm">
-        <div class="prod-img-wrap contain">
-          <img src="img/surgiwarm.jpg" alt="SurgiWarm 써지웜 체온 유지 드레이프">
-          <div class="badge-row">
-            <span class="badge teal">급여 / 비급여</span>
-            <span class="badge">코드 K7301136</span>
-          </div>
+        <div class="prod-img-wrap">
+          <img src="img/surgiwarm.jpg" alt="SurgiWarm">
         </div>
         <div class="prod-body">
-          <div class="prod-maker">제조사 · 씰리메드</div>
-          <h3 class="prod-title">기모바디워머 (써지웜)</h3>
-          <p class="prod-sub">수술 전·후 체온 유지와 부종·혈전 예방을 한 벌로 해결하는 기모 바디워머</p>
-          <div class="spec-list">
-            <div class="spec-item"><div class="spec-k">핵심 소재</div><div class="spec-v">특허 출원 기모 원단</div></div>
-            <div class="spec-item"><div class="spec-k">한벌 규격</div><div class="spec-v">850 × 1,500 mm</div></div>
-            <div class="spec-item"><div class="spec-k">급여 구성</div><div class="spec-v">써지웜 + 압박스타킹(상지)</div></div>
-            <div class="spec-item"><div class="spec-k">비급여 구성</div><div class="spec-v">써지웜 + 압박용 밴드</div></div>
-          </div>
+          <h3 class="prod-title">SurgiWarm</h3>
+          <p class="prod-sub">기모바디워머 · 씰리메드</p>
           <div class="prod-footer">
-            <button class="btn-outline" onclick="openModal('surgiwarm')">상세 스펙 · 급여정보</button>
-            <button class="btn-teal-sm" onclick="inquireProduct('SurgiWarm (써지웜)')">도입 문의</button>
+            <button type="button" class="btn-detail-pill" onclick="openModal('surgiwarm')">자세히 보기</button>
           </div>
         </div>
       </article>
 
-      <!-- Band Lock -->
+      <!-- LockPlate -->
       <article class="prod-card" data-prod="bandlock">
         <div class="prod-img-wrap">
-          <img src="img/bandlock.jpg" alt="Band Lock 밴드락 석션매트">
-          <div class="badge-row">
-            <span class="badge amber">비급여</span>
-            <span class="badge">NEW 120×90 추가</span>
-          </div>
+          <img src="img/bandlock.jpg" alt="LockPlate">
         </div>
         <div class="prod-body">
-          <div class="prod-maker">제조사 · 씰리메드</div>
-          <h3 class="prod-title">석션매트 (락플레이트)</h3>
-          <p class="prod-sub">관절경 등 다량의 체액·세척액을 실시간 흡수·배출하는 1회용 석션매트</p>
-          <div class="spec-list">
-            <div class="spec-item"><div class="spec-k">구조 설계</div><div class="spec-v">메쉬·흡수·방수 3층 구조</div></div>
-            <div class="spec-item"><div class="spec-k">사이즈 라인업</div><div class="spec-v">190×90 / 120×90 cm</div></div>
-            <div class="spec-item"><div class="spec-k">안전 기능</div><div class="spec-v">미끄럼 방지 · 바닥 오염 차단</div></div>
-            <div class="spec-item"><div class="spec-k">패키지</div><div class="spec-v">석션매트 + 탄력 압박 밴드</div></div>
-          </div>
+          <h3 class="prod-title">LockPlate</h3>
+          <p class="prod-sub">석션매트 · 씰리메드</p>
           <div class="prod-footer">
-            <button class="btn-outline" onclick="openModal('bandlock')">사용방법 · 규격 보기</button>
-            <button class="btn-teal-sm" onclick="inquireProduct('Band Lock (밴드락 석션매트)')">도입 문의</button>
+            <button type="button" class="btn-detail-pill" onclick="openModal('bandlock')">자세히 보기</button>
           </div>
         </div>
       </article>
 
       <!-- GeniCem -->
       <article class="prod-card" data-prod="genicem">
-        <div class="prod-img-wrap contain">
-          <img src="img/genicem.png" alt="GeniCem 제니셈 항생제 본 시멘트">
-          <div class="badge-row">
-            <span class="badge teal">급여 (치료재료)</span>
-            <span class="badge">ISO 5833 인증</span>
-          </div>
+        <div class="prod-img-wrap">
+          <img src="img/genicem.png" alt="GeniCem">
         </div>
         <div class="prod-body">
-          <div class="prod-maker">제조사 · 메타바이오메드</div>
-          <h3 class="prod-title">본시멘트 (제니셈)</h3>
-          <p class="prod-sub">인공관절(Hip·Knee) 수술 감염 예방에 집중한 고함량 젠타마이신 PMMA 골시멘트</p>
-          <div class="spec-list">
-            <div class="spec-item"><div class="spec-k">항생제 함량</div><div class="spec-v">Gentamicin 4.22%</div></div>
-            <div class="spec-item"><div class="spec-k">경화 시간</div><div class="spec-v">11분 41초 (ISO 5833)</div></div>
-            <div class="spec-item"><div class="spec-k">권장 부위</div><div class="spec-v">Hip · Knee 인공관절</div></div>
-            <div class="spec-item"><div class="spec-k">분말 특성</div><div class="spec-v">균일 분포 · 높은 기공 침투</div></div>
-          </div>
+          <h3 class="prod-title">GeniCem</h3>
+          <p class="prod-sub">본시멘트 · 메타바이오메드</p>
           <div class="prod-footer">
-            <button class="btn-outline" onclick="openModal('genicem')">성능 · 취급 가이드</button>
-            <button class="btn-teal-sm" onclick="inquireProduct('GeniCem (제니셈)')">도입 문의</button>
+            <button type="button" class="btn-detail-pill" onclick="openModal('genicem')">자세히 보기</button>
           </div>
         </div>
       </article>
 
       <!-- SurgyBone -->
       <article class="prod-card" data-prod="surgybone">
-        <div class="prod-img-wrap contain">
-          <img src="img/surgybone.png" alt="SurgyBone 써지본 합성골이식재">
-          <div class="badge-row">
-            <span class="badge teal">급여 (치료재료)</span>
-            <span class="badge">100% β-TCP</span>
-          </div>
+        <div class="prod-img-wrap">
+          <img src="img/surgybone.png" alt="SurgyBone">
         </div>
         <div class="prod-body">
-          <div class="prod-maker">제조사 · 메타바이오메드</div>
-          <h3 class="prod-title">합성골 (써지본)</h3>
-          <p class="prod-sub">6~12개월 내 신생골로 치환되는 100% β-TCP 생체적합성 다공성 합성골이식재</p>
-          <div class="spec-list">
-            <div class="spec-item"><div class="spec-k">주성분</div><div class="spec-v">100% β-TCP (비동물성)</div></div>
-            <div class="spec-item"><div class="spec-k">기공률</div><div class="spec-v">입체 다공성 50~70%</div></div>
-            <div class="spec-item"><div class="spec-k">라인업</div><div class="spec-v">총 32개 모델 (3 Types)</div></div>
-            <div class="spec-item"><div class="spec-k">적용 수술</div><div class="spec-v">HTO · TKR · 척추·골절</div></div>
-          </div>
+          <h3 class="prod-title">SurgyBone</h3>
+          <p class="prod-sub">합성골 · 메타바이오메드</p>
           <div class="prod-footer">
-            <button class="btn-outline" onclick="openModal('surgybone')">라인업 · 급여기준</button>
-            <button class="btn-teal-sm" onclick="inquireProduct('SurgyBone (써지본)')">도입 문의</button>
+            <button type="button" class="btn-detail-pill" onclick="openModal('surgybone')">자세히 보기</button>
           </div>
         </div>
       </article>
@@ -1868,15 +1839,34 @@
     }
   };
 
-  // Product Tabs (1 at a time)
-  document.querySelectorAll('.chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+  // Product Dropdown Selector (Sejong Medical minimal style, 1 at a time)
+  const prodDropdown = document.getElementById('prodDropdown');
+  const prodDdTrigger = document.getElementById('prodDdTrigger');
+  const prodDdLabel = document.getElementById('prodDdLabel');
+
+  prodDdTrigger.addEventListener('click', e => {
+    e.stopPropagation();
+    const isOpen = prodDropdown.classList.toggle('open');
+    prodDdTrigger.setAttribute('aria-expanded', isOpen);
+  });
+
+  document.addEventListener('click', () => {
+    prodDropdown.classList.remove('open');
+    prodDdTrigger.setAttribute('aria-expanded', 'false');
+  });
+
+  document.querySelectorAll('.prod-dd-item').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      document.querySelectorAll('.prod-dd-item').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      prodDdLabel.textContent = btn.textContent;
       const p = btn.dataset.prod;
       document.querySelectorAll('.prod-card').forEach(card => {
         card.classList.toggle('is-active', card.dataset.prod === p);
       });
+      prodDropdown.classList.remove('open');
+      prodDdTrigger.setAttribute('aria-expanded', 'false');
     });
   });
 
@@ -2015,69 +2005,18 @@
     ['#company .vision-card:nth-child(3) p', 'We propose optimal solutions considering hospital budgets and operations.'],
     ['#products .sec-title', 'MDSK Exclusive Products'],
     ['#products .sec-desc', 'Four core product lines engineered for OR infection prevention and patient safety.'],
-    ['.chip[data-prod="surgiwarm"]', 'Body Warmer (SurgiWarm)'],
-    ['.chip[data-prod="bandlock"]', 'Suction Mat (LockPlate)'],
-    ['.chip[data-prod="genicem"]', 'Bone Cement (GeniCem)'],
-    ['.chip[data-prod="surgybone"]', 'Synthetic Bone (SurgyBone)'],
-    ['.prod-card[data-prod="surgiwarm"] .badge-row .badge:nth-child(1)', 'Reimbursed / Non'],
-    ['.prod-card[data-prod="surgiwarm"] .badge-row .badge:nth-child(2)', 'Code K7301136'],
-    ['.prod-card[data-prod="surgiwarm"] .prod-maker', 'Manufacturer · Sealymed'],
-    ['.prod-card[data-prod="surgiwarm"] .prod-title', 'Body Warmer (SurgiWarm)'],
-    ['.prod-card[data-prod="surgiwarm"] .prod-sub', 'Fleece-lined body warmer for perioperative normothermia and edema/DVT prevention'],
-    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(1) .spec-k', 'Material'],
-    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(1) .spec-v', 'Patented Soft Fleece'],
-    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(2) .spec-k', 'Dimensions'],
-    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(2) .spec-v', '850 × 1,500 mm'],
-    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(3) .spec-k', 'Reimbursed Set'],
-    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(3) .spec-v', 'SurgiWarm + Arm Stockings'],
-    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(4) .spec-k', 'Non-Reimbursed'],
-    ['.prod-card[data-prod="surgiwarm"] .spec-item:nth-child(4) .spec-v', 'SurgiWarm + Compression Band'],
-    ['.prod-card[data-prod="surgiwarm"] .btn-outline', 'Specs & Reimbursement'],
-    ['.prod-card[data-prod="surgiwarm"] .btn-teal-sm', 'Inquire'],
-    ['.prod-card[data-prod="bandlock"] .badge-row .badge:nth-child(1)', 'Non-Reimbursed'],
-    ['.prod-card[data-prod="bandlock"] .badge-row .badge:nth-child(2)', 'NEW 120×90'],
-    ['.prod-card[data-prod="bandlock"] .prod-maker', 'Manufacturer · Sealymed'],
-    ['.prod-card[data-prod="bandlock"] .prod-title', 'Suction Mat (LockPlate)'],
-    ['.prod-card[data-prod="bandlock"] .prod-sub', 'Disposable suction mat for real-time absorption & drainage of surgical irrigation fluids'],
-    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(1) .spec-k', 'Structure'],
-    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(1) .spec-v', '3-Layer (Mesh·Absorb·PE)'],
-    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(2) .spec-k', 'Sizes'],
-    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(2) .spec-v', '190×90 / 120×90 cm'],
-    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(3) .spec-k', 'Safety'],
-    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(3) .spec-v', 'Non-Slip · Clean OR Floor'],
-    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(4) .spec-k', 'Package'],
-    ['.prod-card[data-prod="bandlock"] .spec-item:nth-child(4) .spec-v', 'Suction Mat + Elastic Band'],
-    ['.prod-card[data-prod="bandlock"] .btn-outline', 'Usage & Sizes'],
-    ['.prod-card[data-prod="bandlock"] .btn-teal-sm', 'Inquire'],
-    ['.prod-card[data-prod="genicem"] .badge-row .badge:nth-child(1)', 'Reimbursed'],
-    ['.prod-card[data-prod="genicem"] .badge-row .badge:nth-child(2)', 'ISO 5833'],
-    ['.prod-card[data-prod="genicem"] .prod-maker', 'Manufacturer · Meta Biomed'],
-    ['.prod-card[data-prod="genicem"] .prod-title', 'Bone Cement (GeniCem)'],
-    ['.prod-card[data-prod="genicem"] .prod-sub', 'High-dose gentamicin PMMA bone cement for infection prevention in Hip & Knee arthroplasty'],
-    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(1) .spec-k', 'Antibiotic'],
-    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(1) .spec-v', 'Gentamicin 4.22%'],
-    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(2) .spec-k', 'Setting Time'],
-    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(2) .spec-v', '11m 41s (ISO 5833)'],
-    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(3) .spec-k', 'Application'],
-    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(3) .spec-v', 'Hip · Knee Arthroplasty'],
-    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(4) .spec-k', 'Powder'],
-    ['.prod-card[data-prod="genicem"] .spec-item:nth-child(4) .spec-v', 'Uniform · High Penetration'],
-    ['.prod-card[data-prod="genicem"] .btn-outline', 'Specs & Guide'],
-    ['.prod-card[data-prod="genicem"] .btn-teal-sm', 'Inquire'],
-    ['.prod-card[data-prod="surgybone"] .badge-row .badge:nth-child(1)', 'Reimbursed'],
-    ['.prod-card[data-prod="surgybone"] .prod-maker', 'Manufacturer · Meta Biomed'],
-    ['.prod-card[data-prod="surgybone"] .prod-title', 'Synthetic Bone (SurgyBone)'],
-    ['.prod-card[data-prod="surgybone"] .prod-sub', '100% β-TCP porous synthetic bone graft that remodels into new bone within 6–12 months'],
-    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(1) .spec-k', 'Composition'],
-    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(1) .spec-v', '100% β-TCP (Synthetic)'],
-    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(2) .spec-k', 'Porosity'],
-    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(2) .spec-v', '3D Porous 50–70%'],
-    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(3) .spec-k', 'Lineup'],
-    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(3) .spec-v', '32 Models (3 Types)'],
-    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(4) .spec-k', 'Indications'],
-    ['.prod-card[data-prod="surgybone"] .spec-item:nth-child(4) .spec-v', 'HTO · TKR · Spine & Trauma'],
-    ['.prod-card[data-prod="surgybone"] .btn-outline', 'Lineup & HIRA'],
-    ['.prod-card[data-prod="surgybone"] .btn-teal-sm', 'Inquire'],
+    ['.prod-dd-item[data-prod="surgiwarm"]', 'Body Warmer'],
+    ['.prod-dd-item[data-prod="bandlock"]', 'Suction Mat'],
+    ['.prod-dd-item[data-prod="genicem"]', 'Bone Cement'],
+    ['.prod-dd-item[data-prod="surgybone"]', 'Synthetic Bone'],
+    ['.prod-card[data-prod="surgiwarm"] .prod-sub', 'Body Warmer · Sealymed'],
+    ['.prod-card[data-prod="surgiwarm"] .btn-detail-pill', 'Learn More'],
+    ['.prod-card[data-prod="bandlock"] .prod-sub', 'Suction Mat · Sealymed'],
+    ['.prod-card[data-prod="bandlock"] .btn-detail-pill', 'Learn More'],
+    ['.prod-card[data-prod="genicem"] .prod-sub', 'Bone Cement · Meta Biomed'],
+    ['.prod-card[data-prod="genicem"] .btn-detail-pill', 'Learn More'],
+    ['.prod-card[data-prod="surgybone"] .prod-sub', 'Synthetic Bone · Meta Biomed'],
+    ['.prod-card[data-prod="surgybone"] .btn-detail-pill', 'Learn More'],
     ['#network .sec-title', 'History & Nationwide Network'],
     ['#network .sec-desc', 'Fast nationwide supply centered on our Incheon HQ logistics hub and Busan branch.'],
     ['.timeline-title', 'MDSK Founding & Steady Growth'],
@@ -2147,6 +2086,10 @@
       if (el.dataset.koPh === undefined) el.dataset.koPh = el.placeholder;
       el.placeholder = lang === 'en' ? enPh : el.dataset.koPh;
     });
+    const activeDdItem = document.querySelector('.prod-dd-item.active');
+    if (activeDdItem) {
+      document.getElementById('prodDdLabel').textContent = activeDdItem.textContent;
+    }
   }
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
