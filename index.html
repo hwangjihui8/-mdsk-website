@@ -812,9 +812,63 @@
     cursor: pointer;
   }
 
+  @keyframes networkBgPan {
+    0% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    50% {
+      transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+    }
+    100% {
+      transform: scale(1.03) translate3d(1%, -1.5%, 0);
+    }
+  }
+  @keyframes networkLightFlow {
+    0% {
+      transform: translateX(-35%) skewX(-12deg);
+      opacity: 0.35;
+    }
+    50% {
+      transform: translateX(15%) skewX(-12deg);
+      opacity: 0.65;
+    }
+    100% {
+      transform: translateX(65%) skewX(-12deg);
+      opacity: 0.35;
+    }
+  }
   #network {
-    background: url("img/network-bg.jpg") right top / cover no-repeat, #f5f9ff;
+    position: relative;
+    overflow: hidden;
+    background: #f5f9ff;
     color: #0f172a;
+  }
+  #network::before {
+    content: "";
+    position: absolute;
+    inset: -3%;
+    background: url("img/network-bg.jpg") right top / cover no-repeat;
+    animation: networkBgPan 16s ease-in-out infinite alternate;
+    will-change: transform;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #network::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: -30%;
+    width: 75%;
+    background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.36) 45%, rgba(191, 219, 254, 0.24) 55%, transparent 85%);
+    animation: networkLightFlow 9s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #network > .container {
+    position: relative;
+    z-index: 1;
   }
   #network .sec-title {
     color: #0b1e3b;
