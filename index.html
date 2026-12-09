@@ -1046,11 +1046,24 @@
     .filter-row {
       margin-bottom: clamp(8px, 1.7vh, 20px);
     }
+    .product-grid {
+      max-width: none;
+      width: 100%;
+    }
+    .prod-card.is-active {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: stretch;
+    }
     .prod-img-wrap {
-      height: clamp(125px, 21vh, 250px);
+      height: auto;
+      min-height: clamp(250px, 38vh, 380px);
+      border-bottom: none;
+      border-right: 1px solid var(--border);
     }
     .prod-body {
-      padding: clamp(12px, 1.7vh, 20px);
+      padding: clamp(20px, 2.8vh, 32px);
+      justify-content: center;
     }
     .spec-list {
       gap: clamp(5px, 0.68vh, 8px);
