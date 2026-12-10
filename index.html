@@ -635,6 +635,34 @@
   #products {
     background: #ffffff;
     color: #0f172a;
+    padding: 0 0 56px;
+  }
+  .products-hero-banner {
+    position: relative;
+    width: 100%;
+    height: clamp(150px, 23vh, 220px);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: clamp(24px, 3.6vh, 42px);
+  }
+  .products-hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: -4%;
+    background: url("img/products-bg.jpg") center 42% / cover no-repeat;
+    animation: networkBgPan 16s ease-in-out infinite alternate;
+    will-change: transform;
+    z-index: 0;
+  }
+  .products-hero-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 30, 59, 0.30) 0%, rgba(11, 30, 59, 0.48) 100%);
+    z-index: 1;
   }
   #products .sec-head {
     margin-bottom: 24px;
@@ -1351,7 +1379,7 @@
       scroll-margin-top: 61px;
       scroll-snap-align: start;
     }
-    #company, #products, #contact {
+    #company, #contact {
       min-height: calc(100vh - 61px);
       min-height: calc(100dvh - 61px);
       display: flex;
@@ -1361,7 +1389,7 @@
       scroll-margin-top: 61px;
       scroll-snap-align: start;
     }
-    #network {
+    #products, #network {
       min-height: calc(100vh - 61px);
       min-height: calc(100dvh - 61px);
       display: flex;
@@ -1570,13 +1598,15 @@
   </div>
 </section>
 
-<section id="products" style="padding-top: 12px;">
-  <div class="container">
-    <div class="sec-head">
+<section id="products">
+  <div class="products-hero-banner">
+    <div class="network-hero-inner">
       <div class="sec-eyebrow">02 · EXCLUSIVE PORTFOLIO</div>
       <h2 class="sec-title">MDSK 총판제품</h2>
       <p class="sec-desc">수술실 감염 예방과 환자 안전을 위한 4대 핵심 라인업입니다.</p>
     </div>
+  </div>
+  <div class="container">
 
     <div class="prod-dropdown" id="prodDropdown">
       <button type="button" class="prod-dd-trigger" id="prodDdTrigger" aria-expanded="false">
