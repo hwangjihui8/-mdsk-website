@@ -1479,10 +1479,105 @@
   }
 
   footer {
-    border-top: 1px solid var(--border);
-    padding: 28px 0;
-    font-size: 12.5px;
+    border-top: none;
+    padding: 10px 0 14px;
+    font-size: 12px;
     color: var(--text-subtle);
+  }
+  .site-footer-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 20px;
+  }
+  .sf-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .sf-brand {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .sf-slogan {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.02em;
+  }
+  .sf-body {
+    padding: 9px 0;
+    border-bottom: 1px solid #f1f5f9;
+    line-height: 1.55;
+  }
+  .sf-company {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .sf-meta {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .sf-meta span.sf-sep {
+    margin: 0 7px;
+    color: #cbd5e1;
+  }
+  .sf-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    font-size: 11px;
+    color: var(--text-subtle);
+  }
+  .sf-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .sf-links span.sf-sep {
+    color: #cbd5e1;
+  }
+  @media (max-width: 767px) {
+    .site-footer-card {
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .sf-top {
+      padding-bottom: 5px;
+    }
+    .sf-brand {
+      font-size: 12px;
+    }
+    .sf-slogan {
+      font-size: 10px;
+    }
+    .sf-body {
+      padding: 6px 0;
+      line-height: 1.4;
+    }
+    .sf-company {
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+    .sf-meta {
+      font-size: 10px;
+    }
+    .sf-bottom {
+      padding-top: 5px;
+      font-size: 9.5px;
+    }
   }
 
   /* One page per screen on ALL viewports */
@@ -2421,9 +2516,25 @@
     </div>
   </div>
   <footer>
-    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
-      <div><strong>MDSK (주)메디시크</strong> · Total Medical Solution Partner</div>
-      <div>인천광역시 부평구 부평대로 301, 1001-2호 10층 · T. 032-362-7261 · F. 032-363-4151</div>
+    <div class="container">
+      <div class="site-footer-card">
+        <div class="sf-top">
+          <div class="sf-brand">MDSK</div>
+          <div class="sf-slogan">MEDICAL SOLUTION PARTNER</div>
+        </div>
+        <div class="sf-body">
+          <div class="sf-company">주식회사 메디시크</div>
+          <div class="sf-meta sf-row-ceo">대표이사 : 강병국<span class="sf-sep">|</span>사업자등록번호 : 119-86-17643</div>
+          <div class="sf-meta sf-row-addr">주소 : 인천광역시 부평구 부평대로 301, 1001-2호 10층</div>
+          <div class="sf-meta sf-row-tel">T. 032-362-7261<span class="sf-sep">|</span>F. 032-363-4151</div>
+        </div>
+        <div class="sf-bottom">
+          <div>© 2026 MDSK. All Rights Reserved.</div>
+          <div class="sf-links">
+            <span class="sf-privacy">개인정보처리방침</span><span class="sf-sep">|</span><span class="sf-terms">이용약관</span>
+          </div>
+        </div>
+      </div>
     </div>
   </footer>
 </section>
@@ -2697,8 +2808,12 @@
     ['label[for="msg"]', 'Message'],
     ['#inquiryForm button[type="submit"]', 'Submit Inquiry'],
     ['#formToast', 'Inquiry draft saved. For immediate assistance, please call +82-32-362-7261.'],
-    ['footer .container div:nth-child(1)', '<strong>MDSK MEDISEEK Co., Ltd.</strong> · Total Medical Solution Partner', true],
-    ['footer .container div:nth-child(2)', '10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon · T. +82-32-362-7261 · F. +82-32-363-4151']
+    ['.sf-company', 'MDSK Co., Ltd. (MEDISEEK)'],
+    ['.sf-row-ceo', 'CEO : Byung-kook Kang<span class="sf-sep">|</span>Business Reg. No. : 119-86-17643', true],
+    ['.sf-row-addr', 'Address : 10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon, Korea'],
+    ['.sf-row-tel', 'T. +82-32-362-7261<span class="sf-sep">|</span>F. +82-32-363-4151', true],
+    ['.sf-privacy', 'Privacy Policy'],
+    ['.sf-terms', 'Terms of Use']
   ];
 
   const EN_PLACEHOLDERS = [
