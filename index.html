@@ -698,6 +698,108 @@
       align-items: center;
     }
   }
+  @media (min-width: 900px) {
+    .products-layout.has-detail {
+      max-width: 1080px;
+      grid-template-columns: 200px minmax(250px, 330px) 1fr;
+      gap: clamp(18px, 2.2vw, 30px);
+    }
+    .products-layout.has-detail .prod-card {
+      max-width: 330px;
+      padding: clamp(18px, 2.4vh, 26px) 20px clamp(16px, 2vh, 22px);
+    }
+    .products-layout.has-detail .prod-img-wrap {
+      height: clamp(140px, 22vh, 220px);
+      margin-bottom: 14px;
+    }
+  }
+
+  .prod-detail-panel {
+    display: none;
+    background: transparent;
+    text-align: left;
+    animation: heroFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (min-width: 900px) {
+    .products-layout.has-detail .prod-detail-panel {
+      display: block;
+    }
+  }
+  .prod-detail-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: clamp(6px, 1vh, 10px);
+  }
+  .prod-detail-maker {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+  .prod-detail-title {
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+  }
+  .prod-detail-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+  .prod-detail-close:hover {
+    background: #cbd5e1;
+  }
+  .prod-detail-desc {
+    font-size: clamp(12.5px, 1.35vh, 13.5px);
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: clamp(8px, 1.4vh, 14px);
+    word-break: keep-all;
+  }
+  .prod-detail-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(5px, 0.85vh, 8px);
+    margin-bottom: clamp(10px, 1.6vh, 16px);
+  }
+  .prod-detail-list li {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: clamp(7px, 1.05vh, 11px) 14px;
+    font-size: clamp(12px, 1.3vh, 13px);
+    color: #0f172a;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .prod-detail-list li strong {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+  .prod-detail-cta {
+    width: 100%;
+    border-radius: 999px;
+    padding: clamp(9px, 1.3vh, 12px) 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
   .prod-sidebar {
     border-radius: 10px;
     overflow: hidden;
@@ -2153,6 +2255,19 @@
           </div>
         </article>
       </div>
+
+      <aside class="prod-detail-panel" id="inlineDetailPanel" aria-label="제품 상세 정보">
+        <div class="prod-detail-top">
+          <div>
+            <div id="dMaker" class="prod-detail-maker"></div>
+            <h3 id="dTitle" class="prod-detail-title"></h3>
+          </div>
+          <button type="button" class="prod-detail-close" onclick="closeInlineDetail()" aria-label="닫기">×</button>
+        </div>
+        <p id="dDesc" class="prod-detail-desc"></p>
+        <ul id="dList" class="prod-detail-list"></ul>
+        <button type="button" id="dCta" class="btn btn-primary prod-detail-cta">이 제품 도입 문의하기</button>
+      </aside>
     </div>
   </div>
 </section>
@@ -2372,6 +2487,7 @@
   };
 
   // Product Sidebar Category Selector
+  let activeDetailKey = null;
   document.querySelectorAll('.prod-cat-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.prod-cat-btn').forEach(b => b.classList.remove('active'));
@@ -2380,17 +2496,41 @@
       document.querySelectorAll('.prod-card').forEach(card => {
         card.classList.toggle('is-active', card.dataset.prod === p);
       });
+      closeInlineDetail();
     });
   });
 
-  // Modal
+  function closeInlineDetail() {
+    activeDetailKey = null;
+    const layout = document.querySelector('.products-layout');
+    if (layout) layout.classList.remove('has-detail');
+  }
+
+  function renderInlineDetail(key) {
+    const p = currentLang === 'en' ? PRODUCTS_EN[key] : PRODUCTS[key];
+    document.getElementById('dMaker').textContent = p.maker;
+    document.getElementById('dTitle').textContent = p.title;
+    document.getElementById('dDesc').textContent = p.desc;
+    document.getElementById('dList').innerHTML = p.items.map(([k, v]) => `<li><strong>${k}</strong>${v}</li>`).join('');
+    document.getElementById('dCta').textContent = currentLang === 'en' ? 'Inquire About This Product' : '이 제품 도입 문의하기';
+    document.getElementById('dCta').onclick = () => inquireProduct(p.selectVal);
+    document.querySelector('.products-layout').classList.add('has-detail');
+  }
+
+  // Modal (mobile) + Inline 3-column Detail Panel (desktop >= 900px)
   function openModal(key) {
-    const p = PRODUCTS[key];
+    if (window.innerWidth >= 900) {
+      activeDetailKey = key;
+      renderInlineDetail(key);
+      return;
+    }
+    const p = currentLang === 'en' ? PRODUCTS_EN[key] : PRODUCTS[key];
     document.getElementById('mMaker').textContent = p.maker;
     document.getElementById('mTitle').textContent = p.title;
     document.getElementById('mDesc').textContent = p.desc;
     const ul = document.getElementById('mList');
     ul.innerHTML = p.items.map(([k, v]) => `<li><strong>${k}</strong>${v}</li>`).join('');
+    document.getElementById('mCta').textContent = currentLang === 'en' ? 'Inquire About This Product' : '이 제품 도입 문의하기';
     document.getElementById('mCta').onclick = () => {
       closeModal();
       inquireProduct(p.selectVal);
@@ -2476,26 +2616,12 @@
     }
   };
 
-  // Patch openModal to respect currentLang
-  const _origOpenModal = openModal;
-  openModal = function(key) {
-    if (currentLang === 'en') {
-      const p = PRODUCTS_EN[key];
-      document.getElementById('mMaker').textContent = p.maker;
-      document.getElementById('mTitle').textContent = p.title;
-      document.getElementById('mDesc').textContent = p.desc;
-      document.getElementById('mList').innerHTML = p.items.map(([k, v]) => `<li><strong>${k}</strong>${v}</li>`).join('');
-      document.getElementById('mCta').textContent = 'Inquire About This Product';
-      document.getElementById('mCta').onclick = () => {
-        closeModal();
-        inquireProduct(p.selectVal);
-      };
-      document.getElementById('modalBackdrop').classList.add('open');
-    } else {
-      document.getElementById('mCta').textContent = '이 제품 도입 문의하기';
-      _origOpenModal(key);
+  // openModal already handles currentLang; keep setLang refreshing open inline detail
+  function refreshInlineDetailIfOpen() {
+    if (activeDetailKey && window.innerWidth >= 900) {
+      renderInlineDetail(activeDetailKey);
     }
-  };
+  }
 
   const EN_TEXT = [
     ['.brand-name', 'MDSK MEDISEEK'],
@@ -2598,6 +2724,7 @@
       if (el.dataset.koPh === undefined) el.dataset.koPh = el.placeholder;
       el.placeholder = lang === 'en' ? enPh : el.dataset.koPh;
     });
+    refreshInlineDetailIfOpen();
   }
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
