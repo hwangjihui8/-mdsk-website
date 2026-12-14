@@ -1279,8 +1279,17 @@
     flex-direction: column;
     gap: 18px;
   }
-  .network-left .timeline-card {
-    margin-bottom: 0;
+  .network-left .grid-2 {
+    flex: 1;
+  }
+  .network-left .photo-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .network-left .photo-card img {
+    flex: 1;
+    min-height: 180px;
+    object-fit: cover;
   }
   .photo-card-body {
     padding: 16px 18px;
@@ -2389,22 +2398,6 @@
 
     <div class="network-split">
       <div class="network-left">
-        <div class="timeline-card">
-          <div class="timeline-title">MDSK 설립과 꾸준한 성장</div>
-          <div class="timeline-track">
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-year">2009</div>
-              <div class="tl-desc">회사 설립</div>
-            </div>
-            <div class="tl-item is-latest">
-              <div class="tl-dot"></div>
-              <div class="tl-year">2025</div>
-              <div class="tl-desc">임직원 22명 · 2,000+ 취급 품목</div>
-            </div>
-          </div>
-        </div>
-
         <div class="grid-2">
           <div class="photo-card">
             <img src="img/hq.jpg" alt="MDSK 인천 본사">
@@ -2425,11 +2418,11 @@
 
       <div class="photo-card map-card">
         <div class="map-img-wrap">
-          <img src="img/network-map.jpg" alt="전국 10+ 협력 대리점 네트워크 지도">
+          <img src="img/network-map.jpg" alt="전국 100+ 협력 대리점 네트워크 지도">
         </div>
         <div class="photo-card-body">
           <h3>전국 협력 대리점 네트워크</h3>
-          <p>전국 각지에 10+ 의 협력 대리점들을 갖추고 있습니다.</p>
+          <p>전국 각지에 100+ 의 협력 대리점들을 갖추고 있습니다.</p>
         </div>
       </div>
     </div>
@@ -2768,15 +2761,12 @@
     ['.prod-card[data-prod="surgybone"] .btn-detail-pill', 'Learn More'],
     ['#network .sec-title', 'History & Nationwide Network'],
     ['#network .sec-desc', 'Fast nationwide supply centered on our Incheon HQ logistics hub and Busan branch.'],
-    ['.timeline-title', 'MDSK Founding & Steady Growth'],
-    ['.tl-item:nth-child(1) .tl-desc', 'Company Founded'],
-    ['.tl-item:nth-child(2) .tl-desc', '22 Employees · 2,000+ SKUs'],
     ['#network .network-left .photo-card:nth-child(1) h3', 'Incheon HQ (Main Office)'],
     ['#network .network-left .photo-card:nth-child(1) p', 'Sales · Logistics & Inventory · Finance · R&D · RA · QA'],
     ['#network .network-left .photo-card:nth-child(2) h3', 'Logistics Center & Busan Branch'],
     ['#network .network-left .photo-card:nth-child(2) p', 'Systematic inventory management for 2,000+ SKUs and rapid nationwide delivery via our Busan branch'],
     ['#network .map-card h3', 'Nationwide Partner Network'],
-    ['#network .map-card p', 'We operate a network of 10+ partner distributors across South Korea.'],
+    ['#network .map-card p', 'We operate a network of 100+ partner distributors across South Korea.'],
     ['#contact .sec-title', 'Product & Partnership Inquiry'],
     ['#contact .sec-desc', 'Reach out for product samples, quotations, reimbursement guides, or distributor/manufacturer partnerships.'],
     ['#contact .contact-grid > .card:nth-child(1) h3', 'MDSK MEDISEEK'],
