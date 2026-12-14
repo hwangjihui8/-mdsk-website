@@ -680,94 +680,103 @@
   #products .sec-desc {
     color: #64748b;
   }
-  .prod-dropdown {
-    position: relative;
-    display: inline-block;
-    margin-bottom: 28px;
-    z-index: 20;
+  /* Products Sidebar + Card Layout (Reference Style with MDSK Blue) */
+  .products-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+    align-items: start;
   }
-  .prod-dd-trigger {
+  @media (min-width: 768px) {
+    .products-layout {
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+  }
+  .prod-sidebar {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  }
+  .prod-sidebar-head {
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 22px 24px;
+  }
+  .prod-sidebar-list {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0 8px;
+  }
+  .prod-cat-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #eef2f7;
+    padding: 15px 20px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .prod-cat-btn:last-child {
+    border-bottom: none;
+  }
+  .prod-cat-btn:hover {
+    background: #ffffff;
+    color: #1d4ed8;
+  }
+  .prod-cat-btn.active {
+    background: #ffffff;
+    color: #1d4ed8;
+  }
+  .prod-cat-arrow {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
-    gap: 28px;
-    background: transparent;
-    border: none;
-    padding: 6px 2px;
-    font-family: inherit;
-    font-size: 22px;
-    font-weight: 800;
-    color: #0f172a;
-    letter-spacing: -0.02em;
-    cursor: pointer;
-    transition: opacity 0.15s ease;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: background 0.15s ease, transform 0.15s ease;
   }
-  .prod-dd-trigger:hover {
-    opacity: 0.72;
-  }
-  .prod-dd-caret {
-    font-size: 12px;
-    color: #0f172a;
-    transition: transform 0.2s ease;
-  }
-  .prod-dropdown.open .prod-dd-caret {
-    transform: rotate(180deg);
-  }
-  .prod-dd-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    min-width: 240px;
-    background: rgba(255, 255, 255, 0.98);
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    padding: 10px 0;
-    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-    backdrop-filter: blur(8px);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-6px);
-    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
-  }
-  .prod-dropdown.open .prod-dd-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-  .prod-dd-item {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: transparent;
-    border: none;
-    padding: 11px 22px;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 500;
-    color: #64748b;
-    cursor: pointer;
-    transition: color 0.15s ease, background 0.15s ease;
-  }
-  .prod-dd-item:hover,
-  .prod-dd-item.active {
-    color: #0f172a;
-    font-weight: 700;
-    background: #f8fafc;
+  .prod-cat-btn:hover .prod-cat-arrow,
+  .prod-cat-btn.active .prod-cat-arrow {
+    background: #1d4ed8;
+    transform: translateX(2px);
   }
 
   .product-grid {
     display: flex;
-    justify-content: flex-start;
+    justify-content: center;
     width: 100%;
   }
 
   .prod-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 4px;
+    border-radius: 10px;
     overflow: hidden;
     width: 100%;
-    max-width: 360px;
-    padding: 32px 26px 28px;
+    max-width: 460px;
+    padding: 28px 26px 24px;
     text-align: center;
     display: none;
     flex-direction: column;
@@ -792,7 +801,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
     overflow: hidden;
   }
   .prod-img-wrap img {
@@ -816,12 +825,12 @@
     font-weight: 700;
     letter-spacing: -0.015em;
     color: #0f172a;
-    margin-bottom: 6px;
+    margin-bottom: 14px;
   }
   .prod-sub {
-    font-size: 14px;
-    color: #64748b;
-    margin-bottom: 24px;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 4px;
     word-break: keep-all;
   }
 
@@ -1454,18 +1463,12 @@
     #company .vision-card {
       padding: clamp(10px, 1.4vh, 16px);
     }
-    .prod-dropdown {
-      margin-bottom: clamp(12px, 2.2vh, 26px);
-    }
-    .product-grid {
-      justify-content: flex-start;
-    }
     .prod-card {
-      max-width: 360px;
-      padding: clamp(16px, 2.5vh, 30px) 24px clamp(16px, 2.2vh, 26px);
+      max-width: 480px;
+      padding: clamp(18px, 2.6vh, 30px) 24px clamp(16px, 2.2vh, 26px);
     }
     .prod-img-wrap {
-      height: clamp(135px, 22vh, 230px);
+      height: clamp(160px, 24vh, 250px);
     }
     .card {
       padding: clamp(10px, 1.5vh, 18px);
@@ -1595,18 +1598,44 @@
       margin-bottom: 14px;
       flex-shrink: 0;
     }
-    .prod-dropdown {
-      margin-bottom: 14px;
+    .products-layout {
+      gap: 10px;
+    }
+    .prod-sidebar-head {
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    .prod-sidebar-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0;
+    }
+    .prod-cat-btn {
+      padding: 10px 12px;
+      font-size: 12px;
+      border-bottom: 1px solid #eef2f7;
+      border-right: 1px solid #eef2f7;
+    }
+    .prod-cat-btn:nth-child(2n) {
+      border-right: none;
+    }
+    .prod-cat-btn:nth-child(n+3) {
+      border-bottom: none;
+    }
+    .prod-cat-arrow {
+      width: 17px;
+      height: 17px;
+      font-size: 11px;
     }
     .prod-card {
-      padding: 18px 18px 16px;
+      padding: 16px 16px 14px;
     }
     .prod-img-wrap {
-      height: 150px;
-      margin-bottom: 14px;
+      height: clamp(150px, 26vh, 210px);
+      margin-bottom: 12px;
     }
-    .prod-sub {
-      margin-bottom: 14px;
+    .prod-title {
+      margin-bottom: 10px;
     }
     #network .timeline {
       grid-template-columns: repeat(4, 1fr);
@@ -1719,20 +1748,14 @@
       justify-content: center;
       min-height: 0;
     }
-    #products > .container > .prod-dropdown {
-      display: block;
-      width: fit-content;
-      margin-left: auto;
-      margin-right: auto;
-    }
     .product-grid {
-      justify-content: center;
+      justify-content: flex-start;
     }
     .prod-card {
       max-width: 520px;
     }
     .prod-img-wrap {
-      height: clamp(200px, 30vh, 320px);
+      height: clamp(200px, 30vh, 300px);
     }
     .photo-card img {
       height: clamp(110px, 17vh, 200px);
@@ -1745,10 +1768,10 @@
   /* 큰 모니터(1440×900 이상급): 카드·사진을 키워 화면을 더 채움 */
   @media (min-width: 900px) and (min-height: 880px) {
     .prod-img-wrap {
-      height: clamp(260px, 40vh, 420px);
+      height: clamp(240px, 36vh, 380px);
     }
     #products .prod-card {
-      max-width: 620px;
+      max-width: 560px;
     }
     .photo-card img {
       height: clamp(140px, 20vh, 260px);
@@ -2047,75 +2070,86 @@
   </div>
   <div class="container">
 
-    <div class="prod-dropdown" id="prodDropdown">
-      <button type="button" class="prod-dd-trigger" id="prodDdTrigger" aria-expanded="false">
-        <span id="prodDdLabel">기모바디워머</span>
-        <span class="prod-dd-caret">▼</span>
-      </button>
-      <div class="prod-dd-menu" role="listbox">
-        <button type="button" class="prod-dd-item active" data-prod="surgiwarm">기모바디워머</button>
-        <button type="button" class="prod-dd-item" data-prod="bandlock">석션매트</button>
-        <button type="button" class="prod-dd-item" data-prod="genicem">본시멘트</button>
-        <button type="button" class="prod-dd-item" data-prod="surgybone">합성골</button>
+    <div class="products-layout">
+      <aside class="prod-sidebar" aria-label="제품 카테고리">
+        <div class="prod-sidebar-head">PRODUCT</div>
+        <div class="prod-sidebar-list" role="tablist">
+          <button type="button" class="prod-cat-btn active" data-prod="surgiwarm">
+            <span class="prod-cat-label">기모바디워머</span>
+            <span class="prod-cat-arrow">›</span>
+          </button>
+          <button type="button" class="prod-cat-btn" data-prod="bandlock">
+            <span class="prod-cat-label">석션매트</span>
+            <span class="prod-cat-arrow">›</span>
+          </button>
+          <button type="button" class="prod-cat-btn" data-prod="genicem">
+            <span class="prod-cat-label">본시멘트</span>
+            <span class="prod-cat-arrow">›</span>
+          </button>
+          <button type="button" class="prod-cat-btn" data-prod="surgybone">
+            <span class="prod-cat-label">합성골</span>
+            <span class="prod-cat-arrow">›</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="product-grid">
+        <!-- SurgiWarm -->
+        <article class="prod-card is-active" data-prod="surgiwarm">
+          <div class="prod-img-wrap">
+            <img src="img/surgiwarm.jpg?v=sw2" alt="SurgiWarm">
+          </div>
+          <div class="prod-body">
+            <p class="prod-sub">기모바디워머 · 씰리메드</p>
+            <h3 class="prod-title">SurgiWarm</h3>
+            <div class="prod-footer">
+              <button type="button" class="btn-detail-pill" onclick="openModal('surgiwarm')">자세히 보기</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- LockPlate -->
+        <article class="prod-card" data-prod="bandlock">
+          <div class="prod-img-wrap">
+            <img src="img/bandlock.jpg" alt="LockPlate">
+          </div>
+          <div class="prod-body">
+            <p class="prod-sub">석션매트 · 씰리메드</p>
+            <h3 class="prod-title">LockPlate</h3>
+            <div class="prod-footer">
+              <button type="button" class="btn-detail-pill" onclick="openModal('bandlock')">자세히 보기</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- GeniCem -->
+        <article class="prod-card" data-prod="genicem">
+          <div class="prod-img-wrap">
+            <img src="img/genicem.png" alt="GeniCem">
+          </div>
+          <div class="prod-body">
+            <p class="prod-sub">본시멘트 · 메타바이오메드</p>
+            <h3 class="prod-title">GeniCem</h3>
+            <div class="prod-footer">
+              <button type="button" class="btn-detail-pill" onclick="openModal('genicem')">자세히 보기</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SurgyBone -->
+        <article class="prod-card" data-prod="surgybone">
+          <div class="prod-img-wrap">
+            <img src="img/surgybone.png" alt="SurgyBone">
+          </div>
+          <div class="prod-body">
+            <p class="prod-sub">합성골 · 메타바이오메드</p>
+            <h3 class="prod-title">SurgyBone</h3>
+            <div class="prod-footer">
+              <button type="button" class="btn-detail-pill" onclick="openModal('surgybone')">자세히 보기</button>
+            </div>
+          </div>
+        </article>
       </div>
-    </div>
-
-    <div class="product-grid">
-      <!-- SurgiWarm -->
-      <article class="prod-card is-active" data-prod="surgiwarm">
-        <div class="prod-img-wrap">
-          <img src="img/surgiwarm.jpg?v=sw2" alt="SurgiWarm">
-        </div>
-        <div class="prod-body">
-          <h3 class="prod-title">SurgiWarm</h3>
-          <p class="prod-sub">기모바디워머 · 씰리메드</p>
-          <div class="prod-footer">
-            <button type="button" class="btn-detail-pill" onclick="openModal('surgiwarm')">자세히 보기</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- LockPlate -->
-      <article class="prod-card" data-prod="bandlock">
-        <div class="prod-img-wrap">
-          <img src="img/bandlock.jpg" alt="LockPlate">
-        </div>
-        <div class="prod-body">
-          <h3 class="prod-title">LockPlate</h3>
-          <p class="prod-sub">석션매트 · 씰리메드</p>
-          <div class="prod-footer">
-            <button type="button" class="btn-detail-pill" onclick="openModal('bandlock')">자세히 보기</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- GeniCem -->
-      <article class="prod-card" data-prod="genicem">
-        <div class="prod-img-wrap">
-          <img src="img/genicem.png" alt="GeniCem">
-        </div>
-        <div class="prod-body">
-          <h3 class="prod-title">GeniCem</h3>
-          <p class="prod-sub">본시멘트 · 메타바이오메드</p>
-          <div class="prod-footer">
-            <button type="button" class="btn-detail-pill" onclick="openModal('genicem')">자세히 보기</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- SurgyBone -->
-      <article class="prod-card" data-prod="surgybone">
-        <div class="prod-img-wrap">
-          <img src="img/surgybone.png" alt="SurgyBone">
-        </div>
-        <div class="prod-body">
-          <h3 class="prod-title">SurgyBone</h3>
-          <p class="prod-sub">합성골 · 메타바이오메드</p>
-          <div class="prod-footer">
-            <button type="button" class="btn-detail-pill" onclick="openModal('surgybone')">자세히 보기</button>
-          </div>
-        </div>
-      </article>
     </div>
   </div>
 </section>
@@ -2286,14 +2320,13 @@
 <script>
   const PRODUCTS = {
     surgiwarm: {
-      maker: "제조사 씰리메드 · 급여 / 비급여",
+      maker: "제조사 씰리메드",
       title: "기모바디워머 (써지웜)",
       desc: "부직포 대비 부드러운 특허 출원 기모(Fleece) 안감으로 저온화상을 예방하고, 수술 전·후 체온 유지(36.0℃ 이상)와 부종·혈전 관리를 한 번에 제공합니다.",
       items: [
         ["한벌 구성 모델", "XS-BW15085S (드레이프 850 × 1,500 mm, 기모 면이 피부 쪽)"],
-        ["심평원 급여 코드", "K7301136 (VENOCARE-A) · 일반 급여 (선별급여 아님)"],
-        ["급여 상한 금액", "편측 36,620원 / 양측 73,240원 (2025-12-01 적용)"],
-        ["세트 선택 운용", "급여: 써지웜 + 상지 압박스타킹 2EA / 비급여: 써지웜 + 압박용 밴드"]
+        ["핵심 특장점", "특허 출원 기모(Fleece) 안감으로 저온화상 예방 및 수술 전·후 체온 유지(36.0℃ 이상)"],
+        ["세트 선택 운용", "써지웜 + 상지 압박스타킹 2EA / 압박용 밴드 세트 선택 운용"]
       ],
       selectVal: "SurgiWarm (써지웜)"
     },
@@ -2329,40 +2362,21 @@
         ["Wedge Spacer (6종)", "HTO 근위경골절골술 · 하중 지지 및 각도 유지 (35×25 / 45×35, 두께 7·10·13mm)"],
         ["Cylinder & Tapered (8종)", "TKR 인공슬관절전치환술 · 구조적 결손부 채움 (Cylinder 5종, Tapered 3종)"],
         ["Chips & Granules (18종)", "척추·관절염·골절 충전 · 입자 2~4 / 4~6 / 6~8mm, 3~30cc"],
-        ["급여 기준 (HIRA)", "자가골 사용이 어려운 골결손에 요양급여 인정 (타 골대체제 병용 및 TKR IM hole 불인정)"]
+        ["소재 및 구조", "100% 합성 β-TCP · 다공성 구조(50~70%)로 6~12개월 내 신생골 치환"]
       ],
       selectVal: "SurgyBone (써지본)"
     }
   };
 
-  // Product Dropdown Selector (Sejong Medical minimal style, 1 at a time)
-  const prodDropdown = document.getElementById('prodDropdown');
-  const prodDdTrigger = document.getElementById('prodDdTrigger');
-  const prodDdLabel = document.getElementById('prodDdLabel');
-
-  prodDdTrigger.addEventListener('click', e => {
-    e.stopPropagation();
-    const isOpen = prodDropdown.classList.toggle('open');
-    prodDdTrigger.setAttribute('aria-expanded', isOpen);
-  });
-
-  document.addEventListener('click', () => {
-    prodDropdown.classList.remove('open');
-    prodDdTrigger.setAttribute('aria-expanded', 'false');
-  });
-
-  document.querySelectorAll('.prod-dd-item').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      document.querySelectorAll('.prod-dd-item').forEach(b => b.classList.remove('active'));
+  // Product Sidebar Category Selector
+  document.querySelectorAll('.prod-cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.prod-cat-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      prodDdLabel.textContent = btn.textContent;
       const p = btn.dataset.prod;
       document.querySelectorAll('.prod-card').forEach(card => {
         card.classList.toggle('is-active', card.dataset.prod === p);
       });
-      prodDropdown.classList.remove('open');
-      prodDdTrigger.setAttribute('aria-expanded', 'false');
     });
   });
 
@@ -2411,14 +2425,13 @@
   let currentLang = 'ko';
   const PRODUCTS_EN = {
     surgiwarm: {
-      maker: "Manufacturer: Sealymed · Reimbursed / Non-reimbursed",
+      maker: "Manufacturer: Sealymed",
       title: "SurgiWarm",
       desc: "Patented soft fleece lining prevents low-temperature burns compared to non-woven fabrics, maintaining perioperative body temperature (36.0°C+) while managing edema and DVT.",
       items: [
         ["Set Model", "XS-BW15085S (Drape 850 × 1,500 mm, fleece side toward skin)"],
-        ["HIRA Code", "K7301136 (VENOCARE-A) · Standard Reimbursement"],
-        ["Price Ceiling", "Unilateral KRW 36,620 / Bilateral KRW 73,240 (Eff. 2025-12-01)"],
-        ["Set Options", "Reimbursed: SurgiWarm + Upper-limb Stockings (2EA) / Non-reimbursed: + Compression Band"]
+        ["Key Feature", "Patented soft fleece lining prevents low-temperature burns and maintains 36.0°C+ body temp"],
+        ["Set Options", "SurgiWarm + Upper-limb Stockings (2EA) / Compression Band options"]
       ],
       selectVal: "SurgiWarm (써지웜)"
     },
@@ -2454,7 +2467,7 @@
         ["Wedge Spacer (6)", "HTO (High Tibial Osteotomy) · Structural load & angle support"],
         ["Cylinder & Tapered (8)", "TKR bone defect filling (5 Cylinder, 3 Tapered models)"],
         ["Chips & Granules (18)", "Spine, arthritis & trauma void filling (2–8mm, 3–30cc)"],
-        ["Reimbursement", "Covered under HIRA for bone defects where autograft is impractical"]
+        ["Material & Structure", "100% synthetic β-TCP · 50–70% porosity remodeling into new bone in 6–12 months"]
       ],
       selectVal: "SurgyBone (써지본)"
     }
@@ -2501,10 +2514,10 @@
     ['#company .vision-card:nth-child(3) p', 'We propose optimal solutions considering hospital budgets and operations.'],
     ['#products .sec-title', 'MDSK Exclusive Products'],
     ['#products .sec-desc', 'Four core product lines engineered for OR infection prevention and patient safety.'],
-    ['.prod-dd-item[data-prod="surgiwarm"]', 'Body Warmer'],
-    ['.prod-dd-item[data-prod="bandlock"]', 'Suction Mat'],
-    ['.prod-dd-item[data-prod="genicem"]', 'Bone Cement'],
-    ['.prod-dd-item[data-prod="surgybone"]', 'Synthetic Bone'],
+    ['.prod-cat-btn[data-prod="surgiwarm"] .prod-cat-label', 'Body Warmer'],
+    ['.prod-cat-btn[data-prod="bandlock"] .prod-cat-label', 'Suction Mat'],
+    ['.prod-cat-btn[data-prod="genicem"] .prod-cat-label', 'Bone Cement'],
+    ['.prod-cat-btn[data-prod="surgybone"] .prod-cat-label', 'Synthetic Bone'],
     ['.prod-card[data-prod="surgiwarm"] .prod-sub', 'Body Warmer · Sealymed'],
     ['.prod-card[data-prod="surgiwarm"] .btn-detail-pill', 'Learn More'],
     ['.prod-card[data-prod="bandlock"] .prod-sub', 'Suction Mat · Sealymed'],
@@ -2582,10 +2595,6 @@
       if (el.dataset.koPh === undefined) el.dataset.koPh = el.placeholder;
       el.placeholder = lang === 'en' ? enPh : el.dataset.koPh;
     });
-    const activeDdItem = document.querySelector('.prod-dd-item.active');
-    if (activeDdItem) {
-      document.getElementById('prodDdLabel').textContent = activeDdItem.textContent;
-    }
   }
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
