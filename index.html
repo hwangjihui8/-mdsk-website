@@ -1112,14 +1112,14 @@
   }
   @media (min-width: 640px) {
     .timeline-track {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
     }
     .timeline-track::before {
       content: "";
       position: absolute;
       top: 9px;
-      left: 12.5%;
-      right: 12.5%;
+      left: 25%;
+      right: 25%;
       height: 2px;
       background: var(--border);
       z-index: 0;
@@ -2070,6 +2070,24 @@
     }
   }
 
+  /* 연혁 타임라인 항목이 2개일 때: 두 점 사이 연결선이 가려지지 않도록 아이템 배경 제거 */
+  @media (min-width: 640px) {
+    .timeline-track .tl-item {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+    }
+    .timeline-track::before {
+      top: 8px;
+      left: 25%;
+      right: 25%;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+  }
+
   /* 가로 모드처럼 아주 낮은 화면에서는 한 페이지 고정을 풀고 일반 스크롤 */
   @media (max-height: 520px) {
     html {
@@ -2292,20 +2310,10 @@
               <div class="tl-year">2009</div>
               <div class="tl-desc">회사 설립</div>
             </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-year">2016</div>
-              <div class="tl-desc">매출 200억 달성</div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-year">2023</div>
-              <div class="tl-desc">매출 300억 달성</div>
-            </div>
             <div class="tl-item is-latest">
               <div class="tl-dot"></div>
               <div class="tl-year">2025</div>
-              <div class="tl-desc">매출 320억 달성</div>
+              <div class="tl-desc">임직원 22명 · 2,000+ 취급 품목</div>
             </div>
           </div>
         </div>
@@ -2659,9 +2667,7 @@
     ['#network .sec-desc', 'Fast nationwide supply centered on our Incheon HQ logistics hub and Busan branch.'],
     ['.timeline-title', 'MDSK Founding & Steady Growth'],
     ['.tl-item:nth-child(1) .tl-desc', 'Company Founded'],
-    ['.tl-item:nth-child(2) .tl-desc', 'KRW 20B Revenue'],
-    ['.tl-item:nth-child(3) .tl-desc', 'KRW 30B Revenue'],
-    ['.tl-item:nth-child(4) .tl-desc', 'KRW 32B Revenue'],
+    ['.tl-item:nth-child(2) .tl-desc', '22 Employees · 2,000+ SKUs'],
     ['#network .network-left .photo-card:nth-child(1) h3', 'Incheon HQ (Main Office)'],
     ['#network .network-left .photo-card:nth-child(1) p', 'Sales · Logistics & Inventory · Finance · R&D · RA · QA'],
     ['#network .network-left .photo-card:nth-child(2) h3', 'Logistics Center & Busan Branch'],
