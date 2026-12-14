@@ -1742,6 +1742,22 @@
     }
   }
 
+  /* 큰 모니터(1440×900 이상급): 카드·사진을 키워 화면을 더 채움 */
+  @media (min-width: 900px) and (min-height: 880px) {
+    .prod-img-wrap {
+      height: clamp(260px, 40vh, 420px);
+    }
+    #products .prod-card {
+      max-width: 620px;
+    }
+    .photo-card img {
+      height: clamp(140px, 20vh, 260px);
+    }
+    .photo-card.map-card .map-img-wrap img {
+      height: clamp(260px, 44vh, 560px);
+    }
+  }
+
   @media (max-width: 767px) {
     /* 배너 문구가 잘리지 않도록 높이 자동 */
     .products-hero-banner,
