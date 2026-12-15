@@ -1639,6 +1639,141 @@
     display: none;
   }
 
+  /* TDM-inspired Contact Banner + Sitemap (MDSK Bright Blue & White Tone) */
+  .contact-hero-banner {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(125deg, #0b2663 0%, #024ad8 55%, #1d6bf3 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: clamp(36px, 6.2vh, 64px) 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .contact-hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 68% 90% at 88% 120%, rgba(147, 197, 253, 0.32) 0%, rgba(59, 130, 246, 0.12) 45%, transparent 72%),
+      radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.10) 0%, transparent 48%);
+    pointer-events: none;
+  }
+  .contact-hero-banner::after {
+    content: "";
+    position: absolute;
+    right: -8%;
+    bottom: -115%;
+    width: 58%;
+    aspect-ratio: 2 / 1;
+    border-radius: 50%;
+    border: 1px solid rgba(191, 219, 254, 0.28);
+    box-shadow: 0 0 40px rgba(147, 197, 253, 0.18);
+    pointer-events: none;
+  }
+  .chb-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .chb-title {
+    font-size: clamp(22px, 2.8vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+  .chb-desc {
+    font-size: clamp(13.5px, 1.4vw, 16px);
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: clamp(16px, 2.4vh, 24px);
+    font-weight: 400;
+  }
+  .chb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 34px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+  }
+  .chb-btn:hover {
+    background: #ffffff;
+    color: #024ad8;
+    border-color: #ffffff;
+  }
+
+  .contact-sitemap {
+    flex: 1;
+    width: 100%;
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    padding: clamp(24px, 4.2vh, 48px) 0;
+  }
+  .sitemap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.65fr 1fr 1fr;
+    gap: clamp(20px, 3vw, 44px);
+    align-items: start;
+  }
+  .sitemap-col-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sitemap-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sitemap-list a,
+  .sitemap-list button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+    transition: color 0.15s;
+  }
+  .sitemap-list a:hover,
+  .sitemap-list button:hover {
+    color: var(--teal);
+  }
+  .sitemap-prod-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .sitemap-subhead {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .contact-modal-sheet {
+    max-width: 520px;
+  }
+  .contact-modal-sheet .form-group {
+    margin-bottom: 10px;
+  }
+
   /* Tablet & Desktop (>= 768px) */
   @media (min-width: 768px) {
     .hero {
@@ -1656,19 +1791,16 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: clamp(10px, 2vh, 24px) 0 0;
-    }
-    #contact > .container {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 0;
+      padding: 0;
     }
     #contact footer {
-      padding: clamp(8px, 1.2vh, 14px) 0;
+      padding: clamp(12px, 1.8vh, 20px) 0;
+      margin-top: 0;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
       flex-shrink: 0;
     }
+
     #products, #network {
       display: flex;
       flex-direction: column;
@@ -1927,51 +2059,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 14px 0 0;
-    }
-    #contact .sec-head {
-      margin-bottom: 10px;
-    }
-    #contact .sec-title {
-      font-size: 20px;
-    }
-    #contact .sec-desc {
-      font-size: 12px;
-    }
-    #contact .contact-grid {
-      gap: 10px;
-    }
-    #contact .contact-banner img {
-      max-height: none;
-      aspect-ratio: 16 / 9;
-      object-position: center 68%;
-    }
-    #contact .contact-meta {
-      padding: 10px 12px;
-    }
-    #contact .contact-meta .info-row {
-      padding: 3px 0;
-    }
-    #contact .card {
-      padding: 12px;
-    }
-    #contact .card.contact-info-card {
       padding: 0;
-    }
-    #contact .form-group {
-      margin-bottom: 7px;
-    }
-    #contact .form-control {
-      padding: 7px 10px;
-      font-size: 13px;
-    }
-    #contact textarea.form-control {
-      min-height: 52px;
     }
     #contact footer {
       padding: 10px 0;
-      margin-top: 10px;
+      margin-top: 0;
       font-size: 11px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
     }
   }
 
@@ -2065,67 +2160,53 @@
     }
     /* 문의 섹션: 한 화면에 담기게 압축 */
     #contact {
-      padding: 8px 0 0;
+      padding: 0;
     }
-    #contact .sec-head {
-      margin-bottom: 7px;
+    .contact-hero-banner {
+      padding: 24px 16px;
     }
-    #contact .sec-desc {
-      font-size: 11px;
-      line-height: 1.36;
+    .chb-title {
+      font-size: 19px;
+      margin-bottom: 5px;
     }
-    #contact .contact-grid {
-      gap: 8px;
-    }
-    #contact .contact-banner img {
-      max-height: none;
-      aspect-ratio: 16 / 9;
-    }
-    #contact .contact-meta {
-      padding: 7px 10px;
-    }
-    #contact .contact-meta h3 {
-      font-size: 13px;
-      margin-bottom: 2px;
-    }
-    #contact .contact-meta .info-row {
-      padding: 1px 0;
-    }
-    #contact .contact-meta .info-label {
-      font-size: 10px;
-    }
-    #contact .contact-meta .info-val {
+    .chb-desc {
       font-size: 12px;
-      line-height: 1.28;
+      margin-bottom: 12px;
     }
-    #contact #inquiryForm {
-      display: grid;
+    .chb-btn {
+      padding: 7px 22px;
+      font-size: 12px;
+    }
+    .contact-sitemap {
+      padding: 16px 0;
+      align-items: flex-start;
+    }
+    .sitemap-grid {
       grid-template-columns: 1fr 1fr;
-      column-gap: 8px;
+      gap: 14px 16px;
     }
-    #contact #inquiryForm > .form-group:nth-child(1),
-    #contact #inquiryForm > .form-group:nth-child(4),
-    #contact #inquiryForm > .form-group:nth-child(5),
-    #contact #inquiryForm > button,
-    #contact #inquiryForm > .toast {
-      grid-column: 1 / -1;
+    .sitemap-col-title {
+      font-size: 12.5px;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
     }
-    #contact .form-group {
+    .sitemap-prod-cols {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .sitemap-subhead {
+      font-size: 11.5px;
       margin-bottom: 4px;
     }
-    #contact .form-group label {
-      font-size: 11px;
-      margin-bottom: 2px;
+    .sitemap-list {
+      gap: 5px;
     }
-    #contact .form-control {
-      padding: 5px 9px;
-      font-size: 12.5px;
-    }
-    #contact textarea.form-control {
-      min-height: 40px;
+    .sitemap-list a,
+    .sitemap-list button {
+      font-size: 11.5px;
     }
     #contact footer {
-      padding: 2px 0;
+      padding: 8px 0;
       margin-top: 0;
       font-size: 9.5px;
     }
@@ -2445,76 +2526,67 @@
 </section>
 
 <section id="contact">
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-eyebrow">04 · CONTACT US</div>
-      <h2 class="sec-title">제품 도입 및 협력 문의</h2>
-      <p class="sec-desc">제품 샘플·견적·급여 청구 가이드부터 제조사·대리점 협력 제안까지 남겨주시면 빠르게 연락드립니다.</p>
+  <div class="contact-hero-banner">
+    <div class="chb-inner">
+      <h2 class="chb-title">TOTAL MEDICAL SOLUTION PARTNER</h2>
+      <p class="chb-desc">더 나은 의료기술과 수술 솔루션을 끊임없이 탐색하고 제공합니다.</p>
+      <button type="button" class="chb-btn" onclick="openContactModal()">Contact us</button>
     </div>
+  </div>
 
-    <div class="contact-grid">
-      <div class="card contact-info-card">
-        <div class="contact-banner">
-          <img src="img/contact-banner.jpg?v=4" alt="MDSK We Welcome New Partnerships">
+  <div class="contact-sitemap">
+    <div class="container">
+      <div class="sitemap-grid">
+        <div class="sitemap-col" data-col="company">
+          <div class="sitemap-col-title">회사소개</div>
+          <ul class="sitemap-list">
+            <li><a href="#company" class="sm-link-vision">Medical + Seek 비전</a></li>
+            <li><a href="tel:032-362-7261" class="sm-link-tel">대표 전화 · 032-362-7261</a></li>
+            <li><span class="sm-link-fax" style="font-size:13px; color:var(--text-muted);">팩스 · 032-363-4151</span></li>
+          </ul>
         </div>
-        <div class="contact-meta">
-          <h3>MDSK 메디시크</h3>
-          <div class="info-row">
-            <span class="info-label">대표 전화</span>
-            <a href="tel:032-362-7261" class="info-val" style="color:var(--teal);">032-362-7261</a>
-          </div>
-          <div class="info-row">
-            <span class="info-label">팩스</span>
-            <span class="info-val">032-363-4151</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">인천 본사 주소</span>
-            <span class="info-val">인천광역시 부평구 부평대로 301, 1001-2호 10층 (청천동, 남광센트렉스)</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">주요 취급 영역</span>
-            <span class="info-val">수술 소모품 · OS 임플란트 · 의료 소모품 · Bio</span>
-          </div>
-        </div>
-      </div>
 
-      <div class="card">
-        <form id="inquiryForm">
-          <div class="form-group">
-            <label for="inqType">문의 구분</label>
-            <select id="inqType" class="form-control">
-              <option value="제품 도입 문의">제품 도입 문의 (병원 · 의료진)</option>
-              <option value="협력 · 대리점 문의">협력 · 대리점 문의 (제조사 · 유통 파트너)</option>
-            </select>
+        <div class="sitemap-col" data-col="products">
+          <div class="sitemap-col-title">총판제품</div>
+          <div class="sitemap-prod-cols">
+            <div>
+              <div class="sitemap-subhead sm-sub-consumables">수술 소모품</div>
+              <ul class="sitemap-list">
+                <li><button type="button" class="sm-prod-surgiwarm" onclick="jumpToProduct('surgiwarm')">기모바디워머 (써지웜)</button></li>
+                <li><button type="button" class="sm-prod-bandlock" onclick="jumpToProduct('bandlock')">석션매트 (락플레이트)</button></li>
+              </ul>
+            </div>
+            <div>
+              <div class="sitemap-subhead sm-sub-bio">OS · 바이오</div>
+              <ul class="sitemap-list">
+                <li><button type="button" class="sm-prod-genicem" onclick="jumpToProduct('genicem')">본시멘트 (제니셈)</button></li>
+                <li><button type="button" class="sm-prod-surgybone" onclick="jumpToProduct('surgybone')">합성골 (써지본)</button></li>
+              </ul>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="org">병원명 / 업체명</label>
-            <input id="org" class="form-control" type="text" placeholder="예: OO정형외과 / OO메디칼" required>
-          </div>
-          <div class="form-group">
-            <label for="phone">담당자 연락처</label>
-            <input id="phone" class="form-control" type="tel" placeholder="010-0000-0000" required>
-          </div>
-          <div class="form-group">
-            <label for="prod">관심 제품 / 협력 분야</label>
-            <select id="prod" class="form-control">
-              <option value="SurgiWarm (써지웜)">기모바디워머 (써지웜)</option>
-              <option value="Band Lock (밴드락 석션매트)">석션매트 (락플레이트)</option>
-              <option value="GeniCem (제니셈)">본시멘트 (제니셈)</option>
-              <option value="SurgyBone (써지본)">합성골 (써지본)</option>
-              <option value="기타 취급 품목 / 대리점·제조사 협력">기타 취급 품목 / 대리점·제조사 협력</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="msg">문의 내용</label>
-            <textarea id="msg" class="form-control" placeholder="샘플 요청, 견적, 급여 청구 자료, 협력·대리점 제안 등 내용을 적어주세요."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">문의 접수하기</button>
-          <div id="formToast" class="toast">문의 초안이 저장되었습니다. 빠른 상담이 필요하시면 032-362-7261로 바로 전화 주세요.</div>
-        </form>
+        </div>
+
+        <div class="sitemap-col" data-col="network">
+          <div class="sitemap-col-title">네트워크</div>
+          <ul class="sitemap-list">
+            <li><a href="#network" class="sm-link-hq">인천 본사 · 물류센터</a></li>
+            <li><a href="#network" class="sm-link-busan">부산 지사</a></li>
+            <li><a href="#network" class="sm-link-partners">전국 100+ 협력 대리점</a></li>
+          </ul>
+        </div>
+
+        <div class="sitemap-col" data-col="contact">
+          <div class="sitemap-col-title">협력 문의</div>
+          <ul class="sitemap-list">
+            <li><button type="button" class="sm-link-inq" onclick="openContactModal('제품 도입 문의')">제품 도입 문의</button></li>
+            <li><button type="button" class="sm-link-partner" onclick="openContactModal('협력 · 대리점 문의')">제조사 · 대리점 협력</button></li>
+            <li><a href="#network" class="sm-link-map">오시는 길</a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
+
   <footer>
     <div class="container">
       <div class="site-footer-card">
@@ -2538,6 +2610,51 @@
     </div>
   </footer>
 </section>
+
+<div class="modal-backdrop" id="contactModalBackdrop" onclick="if(event.target===this) closeContactModal()">
+  <div class="modal-sheet contact-modal-sheet">
+    <div class="modal-top">
+      <div>
+        <div class="cm-eyebrow" style="font-size:12px; font-weight:700; color:var(--teal);">CONTACT US</div>
+        <h3 class="cm-title" style="font-size:20px; font-weight:800;">제품 도입 및 협력 문의</h3>
+      </div>
+      <button type="button" class="modal-close" onclick="closeContactModal()">×</button>
+    </div>
+    <form id="inquiryForm">
+      <div class="form-group">
+        <label for="inqType">문의 구분</label>
+        <select id="inqType" class="form-control">
+          <option value="제품 도입 문의">제품 도입 문의 (병원 · 의료진)</option>
+          <option value="협력 · 대리점 문의">협력 · 대리점 문의 (제조사 · 유통 파트너)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="org">병원명 / 업체명</label>
+        <input id="org" class="form-control" type="text" placeholder="예: OO정형외과 / OO메디칼" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">담당자 연락처</label>
+        <input id="phone" class="form-control" type="tel" placeholder="010-0000-0000" required>
+      </div>
+      <div class="form-group">
+        <label for="prod">관심 제품 / 협력 분야</label>
+        <select id="prod" class="form-control">
+          <option value="SurgiWarm (써지웜)">기모바디워머 (써지웜)</option>
+          <option value="Band Lock (밴드락 석션매트)">석션매트 (락플레이트)</option>
+          <option value="GeniCem (제니셈)">본시멘트 (제니셈)</option>
+          <option value="SurgyBone (써지본)">합성골 (써지본)</option>
+          <option value="기타 취급 품목 / 대리점·제조사 협력">기타 취급 품목 / 대리점·제조사 협력</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="msg">문의 내용</label>
+        <textarea id="msg" class="form-control" placeholder="샘플 요청, 견적, 급여 청구 자료, 협력·대리점 제안 등 내용을 적어주세요."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">문의 접수하기</button>
+      <div id="formToast" class="toast">문의 초안이 저장되었습니다. 빠른 상담이 필요하시면 032-362-7261로 바로 전화 주세요.</div>
+    </form>
+  </div>
+</div>
 
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
   <div class="modal-sheet">
@@ -2661,11 +2778,30 @@
     document.getElementById('modalBackdrop').classList.remove('open');
   }
 
+  function openContactModal(typeVal) {
+    if (typeVal) {
+      const sel = document.getElementById('inqType');
+      if (sel) sel.value = typeVal;
+    }
+    document.getElementById('contactModalBackdrop').classList.add('open');
+    setTimeout(() => document.getElementById('org').focus(), 180);
+  }
+
+  function closeContactModal() {
+    document.getElementById('contactModalBackdrop').classList.remove('open');
+  }
+
+  function jumpToProduct(key) {
+    const productsEl = document.getElementById('products');
+    if (productsEl) productsEl.scrollIntoView({ behavior: 'smooth' });
+    const btn = document.querySelector(`.prod-cat-btn[data-prod="${key}"]`);
+    if (btn) btn.click();
+  }
+
   function inquireProduct(val) {
     const sel = document.getElementById('prod');
-    sel.value = val;
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => document.getElementById('org').focus(), 350);
+    if (sel) sel.value = val;
+    openContactModal('제품 도입 문의');
   }
 
   // Form
@@ -2782,15 +2918,27 @@
     ['#network .network-left .photo-card:nth-child(2) p', 'Systematic inventory management for 2,000+ SKUs and rapid nationwide delivery via our Busan branch'],
     ['#network .map-card h3', 'Nationwide Partner Network'],
     ['#network .map-card p', 'We operate a network of 100+ partner distributors across South Korea.'],
-    ['#contact .sec-title', 'Product & Partnership Inquiry'],
-    ['#contact .sec-desc', 'Reach out for product samples, quotations, reimbursement guides, or distributor/manufacturer partnerships.'],
-    ['#contact .contact-grid > .card:nth-child(1) h3', 'MDSK MEDISEEK'],
-    ['#contact .info-row:nth-child(2) .info-label', 'Main Phone'],
-    ['#contact .info-row:nth-child(3) .info-label', 'Fax'],
-    ['#contact .info-row:nth-child(4) .info-label', 'Incheon HQ'],
-    ['#contact .info-row:nth-child(4) .info-val', '10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon, Korea'],
-    ['#contact .info-row:nth-child(5) .info-label', 'Core Portfolio'],
-    ['#contact .info-row:nth-child(5) .info-val', 'Surgical Consumables · OS Implants · Medical Supplies · Bio'],
+    ['.chb-desc', 'We constantly seek and deliver better medical technologies and surgical solutions.'],
+    ['.sitemap-col[data-col="company"] .sitemap-col-title', 'About MDSK'],
+    ['.sm-link-vision', 'Medical + Seek Vision'],
+    ['.sm-link-tel', 'Tel · +82-32-362-7261'],
+    ['.sm-link-fax', 'Fax · +82-32-363-4151'],
+    ['.sitemap-col[data-col="products"] .sitemap-col-title', 'Products'],
+    ['.sm-sub-consumables', 'Surgical Consumables'],
+    ['.sm-sub-bio', 'OS · Biomaterial'],
+    ['.sm-prod-surgiwarm', 'Body Warmer (SurgiWarm)'],
+    ['.sm-prod-bandlock', 'Suction Mat (LockPlate)'],
+    ['.sm-prod-genicem', 'Bone Cement (GeniCem)'],
+    ['.sm-prod-surgybone', 'Synthetic Bone (SurgyBone)'],
+    ['.sitemap-col[data-col="network"] .sitemap-col-title', 'Network'],
+    ['.sm-link-hq', 'Incheon HQ · Logistics'],
+    ['.sm-link-busan', 'Busan Branch'],
+    ['.sm-link-partners', '100+ Partner Distributors'],
+    ['.sitemap-col[data-col="contact"] .sitemap-col-title', 'Contact Us'],
+    ['.sm-link-inq', 'Product Inquiry'],
+    ['.sm-link-partner', 'Partnership Inquiry'],
+    ['.sm-link-map', 'Location'],
+    ['.cm-title', 'Product & Partnership Inquiry'],
     ['label[for="inqType"]', 'Inquiry Type'],
     ['#inqType option[value="제품 도입 문의"]', 'Product Adoption Inquiry (Hospitals · Clinics)'],
     ['#inqType option[value="협력 · 대리점 문의"]', 'Partnership / Distributor Inquiry (Manufacturers · Partners)'],
