@@ -1767,6 +1767,169 @@
     color: var(--text);
     margin-bottom: 8px;
   }
+  /* Network Redesign (Slim Navy Banner + 3 KPIs + Minimal Korea Map + 2 Real Photos) */
+  #network {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+  }
+  .network-slim-banner {
+    width: 100%;
+    background: #0b2a6f;
+    color: #ffffff;
+    text-align: center;
+    padding: clamp(14px, 2.2vh, 24px) 18px;
+    flex-shrink: 0;
+  }
+  .network-slim-banner h2 {
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 0;
+  }
+  .network-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: clamp(12px, 2vh, 22px);
+    padding-top: clamp(12px, 2vh, 24px);
+    padding-bottom: clamp(14px, 2.2vh, 26px);
+    min-height: 0;
+  }
+  .network-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    text-align: center;
+  }
+  .nk-item {
+    padding: 4px 12px;
+  }
+  .nk-item + .nk-item {
+    border-left: 1px solid var(--border);
+  }
+  .nk-val {
+    font-size: clamp(24px, 2.8vw, 38px);
+    font-weight: 700;
+    color: #0b4fdb;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .nk-label {
+    font-size: clamp(12.5px, 1.15vw, 15px);
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 3px;
+  }
+  .network-center {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(18px, 3vw, 48px);
+    align-items: center;
+  }
+  .network-map-svg-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .network-map-svg {
+    width: 100%;
+    max-width: clamp(200px, 26vh, 300px);
+    height: auto;
+    display: block;
+  }
+  .network-hubs {
+    display: flex;
+    flex-direction: column;
+  }
+  .nh-block {
+    padding: clamp(12px, 1.8vh, 20px) 0;
+  }
+  .nh-block + .nh-block {
+    border-top: 1px solid var(--border);
+  }
+  .nh-block h3 {
+    font-size: clamp(18px, 1.8vw, 23px);
+    font-weight: 700;
+    color: #0b4fdb;
+    margin-bottom: 5px;
+    letter-spacing: -0.015em;
+  }
+  .nh-block p {
+    font-size: clamp(13px, 1.15vw, 15px);
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .network-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(12px, 2vw, 22px);
+  }
+  .network-photo-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    aspect-ratio: 16 / 9;
+    max-height: clamp(120px, 22vh, 220px);
+    width: 100%;
+  }
+  .network-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  @media (max-width: 767px) {
+    .network-slim-banner {
+      padding: 12px 14px;
+    }
+    .network-slim-banner h2 {
+      font-size: 17px;
+    }
+    .network-body {
+      padding-top: 10px;
+      padding-bottom: 12px;
+      gap: 10px;
+    }
+    .nk-item {
+      padding: 2px 6px;
+    }
+    .nk-val {
+      font-size: 20px;
+    }
+    .nk-label {
+      font-size: 11.5px;
+    }
+    .network-center {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .network-map-svg {
+      max-width: 165px;
+    }
+    .nh-block {
+      padding: 8px 0;
+    }
+    .nh-block h3 {
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+    .nh-block p {
+      font-size: 12px;
+    }
+    .network-photos {
+      gap: 8px;
+    }
+    .network-photo-box {
+      aspect-ratio: 4 / 3;
+      max-height: 110px;
+    }
+  }
   .contact-modal-sheet {
     max-width: 520px;
   }
@@ -2482,43 +2645,70 @@
 </section>
 
 <section id="network">
-  <div class="network-hero-banner">
-    <div class="network-hero-inner">
-      <div class="sec-eyebrow">03 · HISTORY &amp; NETWORK</div>
-      <h2 class="sec-title">연혁 및 전국 물류·영업 네트워크</h2>
-      <p class="sec-desc">인천 본사 중앙 물류센터와 부산 지사를 중심으로 신속하게 공급합니다.</p>
-    </div>
+  <div class="network-slim-banner">
+    <h2 class="nw-banner-title">전국 물류·영업 네트워크</h2>
   </div>
-  <div class="container">
+  <div class="container network-body">
+    <div class="network-kpis">
+      <div class="nk-item">
+        <div class="nk-val">2,000+</div>
+        <div class="nk-label nk-l1">취급 품목</div>
+      </div>
+      <div class="nk-item">
+        <div class="nk-val">100+</div>
+        <div class="nk-label nk-l2">협력 대리점</div>
+      </div>
+      <div class="nk-item">
+        <div class="nk-val nk-v3">2개 거점</div>
+        <div class="nk-label nk-l3">인천·부산</div>
+      </div>
+    </div>
 
-    <div class="network-split">
-      <div class="network-left">
-        <div class="grid-2">
-          <div class="photo-card">
-            <img src="img/hq.jpg" alt="MDSK 인천 본사">
-            <div class="photo-card-body">
-              <h3>인천 본사 (Main Office)</h3>
-              <p>영업 · 물류재고 · 재무 · R&amp;D · RA · QA</p>
-            </div>
-          </div>
-          <div class="photo-card">
-            <img src="img/warehouse.jpg" alt="MDSK 물류 및 재고 관리 센터">
-            <div class="photo-card-body">
-              <h3>자체 물류·재고 시스템 &amp; 부산 지사</h3>
-              <p>2,000+ 취급 품목의 체계적 재고 관리와 부산 지사(South East Branch) 연계를 통한 신속한 전국 배송</p>
-            </div>
-          </div>
-        </div>
+    <div class="network-center">
+      <div class="network-map-svg-wrap">
+        <svg class="network-map-svg" viewBox="0 0 320 380" role="img" aria-label="인천 본사 및 부산 지사 네트워크 지도">
+          <!-- Minimalist South Korea silhouette -->
+          <path d="M126 32 L152 24 L178 28 L206 48 L224 82 L246 128 L262 178 L268 232 L254 276 L232 298 L204 316 L168 326 L132 332 L102 322 L88 296 L94 262 L84 232 L78 194 L82 152 L72 118 L86 92 L106 72 L116 48 Z" fill="#e6e9ef" stroke="#ffffff" stroke-width="2"/>
+          <!-- Jeju -->
+          <ellipse cx="96" cy="360" rx="22" ry="9" fill="#e6e9ef" stroke="#ffffff" stroke-width="1.5"/>
+          <!-- Subtle regional dots (unlabeled) -->
+          <circle cx="144" cy="96" r="3.5" fill="#9ca3af"/>
+          <circle cx="198" cy="92" r="3.5" fill="#9ca3af"/>
+          <circle cx="152" cy="148" r="3.5" fill="#9ca3af"/>
+          <circle cx="212" cy="168" r="3.5" fill="#9ca3af"/>
+          <circle cx="134" cy="210" r="3.5" fill="#9ca3af"/>
+          <circle cx="204" cy="222" r="3.5" fill="#9ca3af"/>
+          <circle cx="122" cy="268" r="3.5" fill="#9ca3af"/>
+          <circle cx="176" cy="276" r="3.5" fill="#9ca3af"/>
+          <!-- Highlighted hubs: Incheon & Busan -->
+          <circle cx="102" cy="96" r="13" fill="rgba(11,79,219,0.16)"/>
+          <circle cx="102" cy="96" r="7.5" fill="#0b4fdb"/>
+          <text class="nw-map-ic" x="86" y="101" text-anchor="end" font-size="16" font-weight="700" fill="#1a1a1a" font-family="Pretendard Variable, Pretendard, sans-serif">인천</text>
+
+          <circle cx="236" cy="272" r="13" fill="rgba(11,79,219,0.16)"/>
+          <circle cx="236" cy="272" r="7.5" fill="#0b4fdb"/>
+          <text class="nw-map-bs" x="252" y="277" text-anchor="start" font-size="16" font-weight="700" fill="#1a1a1a" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
+        </svg>
       </div>
 
-      <div class="photo-card map-card">
-        <div class="map-img-wrap">
-          <img src="img/network-map.jpg" alt="전국 100+ 협력 대리점 네트워크 지도">
+      <div class="network-hubs">
+        <div class="nh-block">
+          <h3 class="nh-t1">인천 본사</h3>
+          <p class="nh-d1">영업 · 물류재고 · 재무 · R&amp;D · RA · QA</p>
         </div>
-        <div class="photo-card-body">
-          <h3>전국 협력 대리점 네트워크</h3>
-          <p>전국 각지에 100+ 의 협력 대리점들을 갖추고 있습니다.</p>
+        <div class="nh-block">
+          <h3 class="nh-t2">부산 지사</h3>
+          <p class="nh-d2">신속한 전국 배송 연계</p>
         </div>
+      </div>
+    </div>
+
+    <div class="network-photos">
+      <div class="network-photo-box">
+        <img src="img/hq.jpg" alt="MDSK 인천 본사 건물 외관">
+      </div>
+      <div class="network-photo-box">
+        <img src="img/warehouse.jpg" alt="MDSK 물류 및 재고 관리 센터">
       </div>
     </div>
   </div>
@@ -2909,14 +3099,17 @@
     ['.prod-card[data-prod="genicem"] .btn-detail-pill', 'Learn More'],
     ['.prod-card[data-prod="surgybone"] .prod-sub', 'Synthetic Bone · Meta Biomed'],
     ['.prod-card[data-prod="surgybone"] .btn-detail-pill', 'Learn More'],
-    ['#network .sec-title', 'History & Nationwide Network'],
-    ['#network .sec-desc', 'Fast nationwide supply centered on our Incheon HQ logistics hub and Busan branch.'],
-    ['#network .network-left .photo-card:nth-child(1) h3', 'Incheon HQ (Main Office)'],
-    ['#network .network-left .photo-card:nth-child(1) p', 'Sales · Logistics & Inventory · Finance · R&D · RA · QA'],
-    ['#network .network-left .photo-card:nth-child(2) h3', 'Logistics Center & Busan Branch'],
-    ['#network .network-left .photo-card:nth-child(2) p', 'Systematic inventory management for 2,000+ SKUs and rapid nationwide delivery via our Busan branch'],
-    ['#network .map-card h3', 'Nationwide Partner Network'],
-    ['#network .map-card p', 'We operate a network of 100+ partner distributors across South Korea.'],
+    ['.nw-banner-title', 'Nationwide Logistics & Sales Network'],
+    ['.nk-l1', 'SKUs Handled'],
+    ['.nk-l2', 'Partner Distributors'],
+    ['.nk-v3', '2 Hubs'],
+    ['.nk-l3', 'Incheon · Busan'],
+    ['.nw-map-ic', 'Incheon'],
+    ['.nw-map-bs', 'Busan'],
+    ['.nh-t1', 'Incheon HQ'],
+    ['.nh-d1', 'Sales · Logistics & Inventory · Finance · R&D · RA · QA'],
+    ['.nh-t2', 'Busan Branch'],
+    ['.nh-d2', 'Rapid Nationwide Delivery Network'],
     ['.chb-desc', 'We constantly seek and deliver better medical technologies and surgical solutions.'],
     ['.sitemap-col[data-col="company"] .sitemap-col-title', 'About MDSK'],
     ['.sm-link-vision', 'Medical + Seek Vision'],
