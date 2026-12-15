@@ -2893,5 +2893,42 @@
     });
   });
 </script>
+<script>
+  /* 회사소개 배경 영상 자동재생 보장:
+     브라우저 자동재생 정책이나 iOS 저전력 모드에서 autoplay 속성만으로 재생되지 않을 때를 대비해
+     바로 play()를 시도하고, 막히면 첫 터치·스크롤에서 다시 재생한다. */
+  (function () {
+    var bg = document.querySelector('.company-bg-video');
+    if (!bg) return;
+
+    function kick() {
+      try {
+        var p = bg.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } catch (e) {}
+    }
+
+    kick();
+
+    function onFirstGesture() {
+      if (bg.paused) kick();
+      document.removeEventListener('pointerdown', onFirstGesture);
+      document.removeEventListener('touchstart', onFirstGesture);
+      document.removeEventListener('wheel', onFirstGesture);
+      document.removeEventListener('keydown', onFirstGesture);
+      document.removeEventListener('scroll', onFirstGesture);
+    }
+
+    document.addEventListener('pointerdown', onFirstGesture, { passive: true });
+    document.addEventListener('touchstart', onFirstGesture, { passive: true });
+    document.addEventListener('wheel', onFirstGesture, { passive: true });
+    document.addEventListener('keydown', onFirstGesture);
+    document.addEventListener('scroll', onFirstGesture, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && bg.paused) kick();
+    });
+  })();
+</script>
 </body>
 </html>
