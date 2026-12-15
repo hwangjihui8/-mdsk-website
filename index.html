@@ -450,8 +450,8 @@
   #company {
     position: relative;
     overflow: hidden;
-    background: url("img/company-bg.jpg") right top / cover no-repeat, #f5f9ff;
-    color: #0f172a;
+    background: #ffffff;
+    color: #1a1a1a;
   }
   .company-bg-video {
     position: absolute;
@@ -462,16 +462,11 @@
     z-index: 0;
     pointer-events: none;
   }
-  .company-bg-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(247, 247, 247, 0.48) 100%);
-    z-index: 1;
-    pointer-events: none;
-  }
   #company > .container {
     position: relative;
     z-index: 2;
+    align-self: flex-start;
+    padding-top: 28px;
   }
   #company .sec-title {
     color: #0b1e3b;
@@ -2282,43 +2277,11 @@
   <video class="company-bg-video" autoplay muted loop playsinline poster="img/company-bg.jpg">
     <source src="img/company-bg.mp4" type="video/mp4" />
   </video>
-  <div class="company-bg-overlay"></div>
   <div class="container">
     <div class="sec-head">
       <div class="sec-eyebrow">01 · COMPANY &amp; VISION</div>
       <h2 class="sec-title">Medical + Seek = MEDISEEK</h2>
       <p class="sec-desc">검증된 기술과 현장 중심의 운영 효율을 기준으로 병원에 최적의 솔루션을 제안합니다.</p>
-    </div>
-
-    <div class="company-banner">
-      <img src="img/medical-seek.jpg" alt="Medical +Seek" />
-    </div>
-
-    <div class="grid-3">
-      <div class="card vision-card">
-        <img class="vision-img" src="img/pillar-quality.jpg" alt="Seek Quality" />
-        <div class="vision-body">
-          <div class="pillar-tag">01 · SEEK QUALITY</div>
-          <h3>Seek Quality</h3>
-          <p>검증된 기술과 안전성을 탐색합니다.</p>
-        </div>
-      </div>
-      <div class="card vision-card">
-        <img class="vision-img" src="img/pillar-efficiency.jpg" alt="Seek Efficiency" />
-        <div class="vision-body">
-          <div class="pillar-tag">02 · SEEK EFFICIENCY</div>
-          <h3>Seek Efficiency</h3>
-          <p>수술 과정의 효율성을 개선하는 제품을 제공합니다.</p>
-        </div>
-      </div>
-      <div class="card vision-card">
-        <img class="vision-img" src="img/pillar-value.jpg" alt="Seek Value" />
-        <div class="vision-body">
-          <div class="pillar-tag">03 · SEEK VALUE</div>
-          <h3>Seek Value</h3>
-          <p>병원의 예산과 운영을 고려한 최적의 솔루션을 제안합니다.</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
