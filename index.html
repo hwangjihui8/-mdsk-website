@@ -1367,6 +1367,7 @@
     height: auto;
     max-height: 220px;
     object-fit: cover;
+    object-position: center 72%;
     display: block;
   }
   .contact-meta {
@@ -1755,9 +1756,9 @@
     .contact-banner img {
       width: 100%;
       height: auto;
-      max-height: clamp(100px, 22vh, 220px);
+      max-height: clamp(100px, 23.5vh, 222px);
       object-fit: cover;
-      object-position: center top;
+      object-position: center 72%;
     }
     .contact-meta {
       padding: clamp(8px, 1.2vh, 14px) clamp(12px, 1.6vh, 18px);
@@ -1941,8 +1942,9 @@
       gap: 10px;
     }
     #contact .contact-banner img {
-      max-height: 92px;
-      object-position: center top;
+      max-height: none;
+      aspect-ratio: 16 / 9;
+      object-position: center 72%;
     }
     #contact .contact-meta {
       padding: 10px 12px;
@@ -2076,7 +2078,8 @@
       gap: 8px;
     }
     #contact .contact-banner img {
-      max-height: 56px;
+      max-height: none;
+      aspect-ratio: 16 / 9;
     }
     #contact .contact-meta {
       padding: 7px 10px;
@@ -2164,7 +2167,8 @@
       font-size: 10.5px;
     }
     #contact .contact-banner img {
-      max-height: 38px;
+      max-height: none;
+      aspect-ratio: 16 / 9;
     }
     #contact .contact-meta {
       padding: 6px 9px;
@@ -2196,7 +2200,8 @@
   /* 태블릿 세로(768~899px): 문의 카드가 한 화면에 들어가게 */
   @media (min-width: 768px) and (max-width: 899px) {
     #contact .contact-banner img {
-      max-height: 150px;
+      max-height: none;
+      aspect-ratio: 16 / 9;
     }
     #contact footer {
       padding: 8px 0;
