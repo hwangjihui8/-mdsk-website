@@ -6,22 +6,22 @@
 <title>MDSK 메디시크 | Total Medical Solution Partner</title>
 <style>
   :root {
-    --bg: #f8fafc;
+    --bg: #ffffff;
     --surface: #ffffff;
-    --surface-2: #f1f5f9;
-    --text: #0f172a;
-    --text-muted: #475569;
-    --text-subtle: #64748b;
-    --border: #e2e8f0;
-    --navy: #0b2545;
-    --navy-2: #13315c;
-    --teal: #1d4ed8;
-    --teal-soft: rgba(29, 78, 216, 0.10);
-    --blue-soft: rgba(37, 99, 235, 0.10);
-    --blue-text: #1d4ed8;
+    --surface-2: #f7f7f7;
+    --text: #1a1a1a;
+    --text-muted: #3d3d3d;
+    --text-subtle: #636363;
+    --border: #e8e8e8;
+    --navy: #0e3191;
+    --navy-2: #024ad8;
+    --teal: #024ad8;
+    --teal-soft: rgba(2, 74, 216, 0.08);
+    --blue-soft: #c9e0fc;
+    --blue-text: #024ad8;
     --amber-soft: rgba(217, 119, 6, 0.12);
     --amber-text: #b45309;
-    --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    --shadow: 0 8px 24px rgba(26, 26, 26, 0.06);
     --radius: 16px;
   }
 
@@ -119,7 +119,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ffffff;
+    background: transparent;
     flex-shrink: 0;
   }
   .brand-mark img {
@@ -170,6 +170,11 @@
   }
   nav a.nav-cta {
     background: var(--teal);
+    color: #fff;
+    border-radius: 4px;
+  }
+  nav a.nav-cta:hover {
+    background: var(--navy);
     color: #fff;
   }
 
@@ -244,7 +249,7 @@
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: #1d4ed8;
+    color: #024ad8;
     margin-bottom: 18px;
     backdrop-filter: blur(6px);
   }
@@ -260,7 +265,7 @@
     word-break: keep-all;
   }
   .hero h1 .hero-accent {
-    color: #1d4ed8;
+    color: #024ad8;
   }
 
   .hero p {
@@ -284,25 +289,29 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 12px 22px;
-    border-radius: 999px;
+    padding: 12px 24px;
+    border-radius: 4px;
     font-size: 14px;
     font-weight: 700;
+    letter-spacing: 0.02em;
     cursor: pointer;
     border: none;
-    transition: transform 0.12s, opacity 0.15s, box-shadow 0.15s;
+    transition: transform 0.12s, background 0.15s, opacity 0.15s, box-shadow 0.15s;
   }
   .btn:active { transform: scale(0.98); }
 
   .btn-primary {
     background: var(--teal);
     color: #ffffff;
-    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.24);
+    box-shadow: 0 8px 20px rgba(2, 74, 216, 0.24);
+  }
+  .btn-primary:hover {
+    background: var(--navy);
   }
   .btn-ghost {
-    background: rgba(255, 255, 255, 0.88);
-    color: #0f172a;
-    border: 1px solid rgba(15, 23, 42, 0.16);
+    background: rgba(255, 255, 255, 0.92);
+    color: #1a1a1a;
+    border: 1px solid #c2c2c2;
     backdrop-filter: blur(6px);
   }
 
@@ -421,6 +430,11 @@
     text-transform: uppercase;
     margin-bottom: 6px;
   }
+  .sec-eyebrow::before {
+    content: "// ";
+    font-weight: 800;
+    letter-spacing: 0;
+  }
   .sec-title {
     font-size: clamp(22px, 3.5vw, 30px);
     font-weight: 800;
@@ -434,8 +448,30 @@
   }
 
   #company {
+    position: relative;
+    overflow: hidden;
     background: url("img/company-bg.jpg") right top / cover no-repeat, #f5f9ff;
     color: #0f172a;
+  }
+  .company-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .company-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(247, 247, 247, 0.48) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  #company > .container {
+    position: relative;
+    z-index: 2;
   }
   #company .sec-title {
     color: #0b1e3b;
@@ -556,7 +592,7 @@
   .pillar-tag {
     font-size: 11.5px;
     font-weight: 800;
-    color: #1d4ed8;
+    color: #024ad8;
     margin-bottom: 8px;
     position: relative;
     padding-bottom: 6px;
@@ -575,7 +611,7 @@
   .vision-card.is-selected .pillar-tag::after,
   .vision-card:hover .pillar-tag::after {
     width: 44px;
-    background: #1d4ed8;
+    background: #024ad8;
   }
   .card h3 {
     font-size: 17px;
@@ -803,12 +839,13 @@
   .prod-sidebar {
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #e2e8f0;
-    background: #f8fafc;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    background: #f7f7f7;
+    box-shadow: 0 6px 20px rgba(26, 26, 26, 0.04);
   }
   .prod-sidebar-head {
-    background: #1d4ed8;
+    background: #024ad8;
     color: #ffffff;
     font-size: 18px;
     font-weight: 800;
@@ -827,12 +864,12 @@
     width: 100%;
     background: transparent;
     border: none;
-    border-bottom: 1px solid #eef2f7;
+    border-bottom: 1px solid #e8e8e8;
     padding: 15px 20px;
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 700;
-    color: #334155;
+    color: #3d3d3d;
     cursor: pointer;
     text-align: left;
     transition: background 0.15s ease, color 0.15s ease;
@@ -842,17 +879,17 @@
   }
   .prod-cat-btn:hover {
     background: #ffffff;
-    color: #1d4ed8;
+    color: #024ad8;
   }
   .prod-cat-btn.active {
     background: #ffffff;
-    color: #1d4ed8;
+    color: #024ad8;
   }
   .prod-cat-arrow {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #cbd5e1;
+    background: #c2c2c2;
     color: #ffffff;
     display: inline-flex;
     align-items: center;
@@ -864,7 +901,7 @@
   }
   .prod-cat-btn:hover .prod-cat-arrow,
   .prod-cat-btn.active .prod-cat-arrow {
-    background: #1d4ed8;
+    background: #024ad8;
     transform: translateX(2px);
   }
 
@@ -876,8 +913,8 @@
 
   .prod-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
     overflow: hidden;
     width: 100%;
     max-width: 460px;
@@ -1246,7 +1283,7 @@
     color: #0b1e3b;
   }
   #network .tl-item.is-latest .tl-year {
-    color: #1d4ed8;
+    color: #024ad8;
   }
   #network .tl-desc {
     color: #475569;
@@ -2243,6 +2280,10 @@
 </section>
 
 <section id="company">
+  <video class="company-bg-video" autoplay muted loop playsinline poster="img/company-bg.jpg">
+    <source src="img/company-bg.mp4" type="video/mp4" />
+  </video>
+  <div class="company-bg-overlay"></div>
   <div class="container">
     <div class="sec-head">
       <div class="sec-eyebrow">01 · COMPANY &amp; VISION</div>
