@@ -3185,7 +3185,7 @@
     ['.nh-d2', 'Rapid Nationwide Delivery Network'],
     ['.nh-note', 'Working with 100+ partner distributors nationwide'],
     ['.np-cap-1', 'Incheon HQ'],
-    ['.np-cap-2', 'Logistics &amp; Inventory'],
+    ['.np-cap-2', 'Logistics & Inventory'],
     ['.chb-desc', 'We constantly seek and deliver better medical technologies and surgical solutions.'],
     ['.sitemap-col[data-col="company"] .sitemap-col-title', 'About MDSK'],
     ['.sm-link-vision', 'Medical + Seek Vision'],
@@ -3259,6 +3259,19 @@
       el.placeholder = lang === 'en' ? enPh : el.dataset.koPh;
     });
     refreshInlineDetailIfOpen();
+    // 지도 라벨: 영어 라벨은 더 길어 부산 지사 라벨을 점 아래 중앙으로 내린다
+    const mapBs = document.querySelector('.nw-map-bs');
+    if (mapBs) {
+      if (lang === 'en') {
+        mapBs.setAttribute('x', '182.8');
+        mapBs.setAttribute('y', '200');
+        mapBs.setAttribute('text-anchor', 'middle');
+      } else {
+        mapBs.setAttribute('x', '197.8');
+        mapBs.setAttribute('y', '179.1');
+        mapBs.setAttribute('text-anchor', 'start');
+      }
+    }
   }
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
