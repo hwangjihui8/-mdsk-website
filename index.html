@@ -1949,6 +1949,7 @@
     color: var(--text-muted);
     line-height: 1.45;
     margin: 0;
+    text-wrap: balance;
   }
   .network-photos {
     display: grid;
@@ -2868,12 +2869,12 @@
         <!-- Incheon & Busan primary hubs -->
         <circle cx="89.5" cy="62.9" r="14" fill="url(#hubGlow)"/>
         <circle cx="89.5" cy="62.9" r="5.5" fill="#0b4fdb" stroke="#ffffff" stroke-width="1.6"/>
-        <rect x="28" y="51" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
+        <rect class="nw-map-ic-pill" x="28" y="51" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
         <text class="nw-map-ic" x="50" y="65.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">인천</text>
 
         <circle cx="182.8" cy="174.1" r="14" fill="url(#hubGlow)"/>
         <circle cx="182.8" cy="174.1" r="5.5" fill="#0b4fdb" stroke="#ffffff" stroke-width="1.6"/>
-        <rect x="197" y="162" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
+        <rect class="nw-map-bs-pill" x="197" y="162" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
         <text class="nw-map-bs" x="219" y="176.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
         </svg>
       </div>
@@ -3395,17 +3396,29 @@
       el.placeholder = lang === 'en' ? enPh : el.dataset.koPh;
     });
     refreshInlineDetailIfOpen();
-    // 지도 라벨: 영어 라벨은 더 길어 부산 지사 라벨을 점 아래 중앙으로 내린다
+    // 지도 라벨: 영어 라벨은 글자가 길어 흰 알약(pill)을 조금 넓히고, 글자는 두 언어 모두 가운데 정렬 유지
+    const mapIc = document.querySelector('.nw-map-ic');
     const mapBs = document.querySelector('.nw-map-bs');
-    if (mapBs) {
+    const mapIcPill = document.querySelector('.nw-map-ic-pill');
+    const mapBsPill = document.querySelector('.nw-map-bs-pill');
+    if (mapIc && mapBs) {
+      mapIc.setAttribute('x', '50');
+      mapIc.setAttribute('text-anchor', 'middle');
+      mapBs.setAttribute('x', '219');
+      mapBs.setAttribute('y', '176.8');
+      mapBs.setAttribute('text-anchor', 'middle');
+    }
+    if (mapIcPill && mapBsPill) {
       if (lang === 'en') {
-        mapBs.setAttribute('x', '182.8');
-        mapBs.setAttribute('y', '200');
-        mapBs.setAttribute('text-anchor', 'middle');
+        mapIcPill.setAttribute('x', '24');
+        mapIcPill.setAttribute('width', '52');
+        mapBsPill.setAttribute('x', '193');
+        mapBsPill.setAttribute('width', '52');
       } else {
-        mapBs.setAttribute('x', '197.8');
-        mapBs.setAttribute('y', '179.1');
-        mapBs.setAttribute('text-anchor', 'start');
+        mapIcPill.setAttribute('x', '28');
+        mapIcPill.setAttribute('width', '44');
+        mapBsPill.setAttribute('x', '197');
+        mapBsPill.setAttribute('width', '44');
       }
     }
   }
